@@ -14,6 +14,10 @@ python -m http.server 8417
 
 Then go to http://localhost:8417.
 
+## Languages
+
+English and German. The game picks German when the browser is set to German; the EN/DE switch on the start screen (and the EN/DE button in the top bar) changes it any time. German texts live in `i18n-de.js`. English stays the reference: saves and `dailies.js` keep the English titles and lines, and German book titles and lines are mapped onto them, so switching never changes a puzzle or your progress.
+
 ## Modes
 
 - **Daily Bookle**: one seeded puzzle per day (3×5 shelf, 12 books), the same for everyone. Fewer moves earn a better title, and you can share your result.

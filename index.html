@@ -251,6 +251,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tbtn{display:block;width:100%;margin:10px 0;text-align:left;padding:14px 16px}
 .tbtn small{display:block;font-weight:400;font-size:13px;opacity:.85}
 .tfoot{margin-top:14px;font-size:13px;color:var(--muted)}
+.ib.lang{font-size:12px;font-weight:700;letter-spacing:.5px}
+.tlang{position:absolute;top:14px;right:16px;display:flex;border:2px solid var(--cardLine);border-radius:999px;overflow:hidden;background:var(--card)}
+.tlang button{border:0;background:none;color:var(--ink);font:700 13px/1 inherit;font-family:inherit;padding:7px 12px}
+.tlang button.on{background:var(--accent);color:#fff}
 .tbtn.cal-btn{padding:10px 16px}
 /* calendar */
 .calnav{display:flex;align-items:center;justify-content:space-between;margin:4px 0 8px}
@@ -319,6 +323,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
   <header>
     <button class="logo" id="homeBtn" aria-label="Home"><i>📚</i>Book<span>le</span></button>
     <div class="hud">
+      <button class="ib lang" id="langBtn" title="Language">EN</button>
       <span class="chip ink-chip" id="inkLbl" title="Ink">💧 0</span>
       <button class="ib" id="dexBtn" title="Collection">🎒<span class="dot" id="dexDot"></span></button>
       <button class="ib" id="shopBtn" title="Shop">🛍️</button>
@@ -348,6 +353,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 </div>
 
 <div id="title">
+  <div class="tlang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
   <div class="tcard">
     <h1 class="tlogo">Book<span>le</span></h1>
     <p class="tsub">Every book has a wish. Some are reasonable.</p>
@@ -364,6 +370,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 <div id="fx"></div>
 <div id="htip" class="htip" role="tooltip" aria-hidden="true"></div>
 
+<script src="i18n-de.js"></script>
 <script src="dailies.js"></script>
 <script>
 (() => {
@@ -555,6 +562,135 @@ const STICKERS = [
 const ALL_TITLES = GENRE_ORDER.reduce((a,g)=>a+G(g).titles.length,0);
 const COMBO_WORDS=['','','Nice!','Lovely!','Splendid!','Book-tastic!','Shelf-ebrity!','Literary Genius!','UNPUTDOWNABLE!'];
 const BANNERS=['SHELF-TASTIC!','BOOK-TACULAR!','NOVEL IDEA!','SPINE-TINGLING!','WELL READ!','PAGE-TURNING!'];
+const RIPPLE=["Hey! I was comfy!","Ugh, new neighbor.","Who invited THEM?","I liked it before.","Rude.","Excuse me, I was HAPPY."];
+const PARTY=["WOOOO! 🎶","This is my JAM!","Group hug!!","Best. Shelf. EVER.","*breakdances*","I love you all!","Look at me GO!"];
+const RANKS=['🏆 Mind-Reader','🎩 Head Librarian','📖 Bookworm','🐛 Enthusiastic Intern'];
+const MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WDAYS_EN=['Mo','Tu','We','Th','Fr','Sa','Su'];
+
+/* ================= i18n: English above is the reference (save keys, frozen Dailies); German lives in i18n-de.js ================= */
+const DE=window.BOOKLE_DE||null;
+let LANG='en';
+const isDE=()=>LANG==='de'&&!!DE;
+const TX_EN={
+  inkTitle:'Ink',dexTitle:'Collection',shopTitle:'Shop',musTitle:'Music',sndTitle:'Sound effects',helpTitle:'How to play',homeLabel:'Home',langTitle:'Language: English (switch to German)',
+  tsub:'Every book has a wish. Some are reasonable.',
+  playDaily:'☀️ Daily Bookle',playLib:'🏛️ My Library',playCal:'📅 Calendar',filtersLabel:'Filter books by wish',
+  colWindow:'🪟 window',colQuiet:'🤫 quiet',
+  cartEmptyHappy:'Everyone is happy! ✨',cartEmpty:'Cart empty! Drop books here to un-shelve them.',
+  cartNone:'No books like that on the cart. 🧐',cartNoneSub:'Tap “All” to see everyone.',
+  filterAll:'All',sortTitle:'Sort the cart (tap to switch)',
+  prog:(daily,num,day,happy,n,moves,combo)=>(daily?`Daily #${num}`:`Day ${day}`)+` · 💖 ${happy} / ${n} happy`+(daily?` · ${moves} moves`:'')+(combo>=2?` · 🔥×${combo}`:''),
+  cartDaily:"📦 Today's returns",cartLib:'📦 Returns cart',ofN:(a,b)=>`${a} of ${b}`,
+  shareBtn:'📤 Share result',makeHappy:'✨ Make everyone happy',booksLeft:n=>`📦 ${n} book${n>1?'s':''} left`,closeNight:'🌙 Close for the night',
+  hintDaily:'💡 Hint',hintLib:'💡 Hint · 5💧',note:"Librarian's note:",
+  whereCart:'Waiting on the cart',whereHappy:'Happy on the shelf 💖',whereGrumpy:'Grumpy on the shelf 💢',legendary:'Legendary',
+  tipCart:'📦 On the cart',tipHappy:'💖 Happy',tipGrumpy:'💢 Grumpy',
+  stickerUnlocked:'Sticker unlocked:',charmGift:'A bookmark charm!',duplicate:'Duplicate → +5 💧',isNew:'NEW!',
+  catRefuses:'🐈 The cat refuses to move. It was here first.',shelfComplete:'Shelf complete! ✨',
+  allHappyBanner:n=>`All ${n} books are happy!`,golden:t=>`🌟 <b>Golden edition</b> of <i>${t}</i> added to your Bookdex!`,
+  everyoneHappy:'✨ <b>Everyone is happy!</b> Close for the night to collect a Perfect Day bonus.',
+  catKnock:(t,tail)=>`🐈 <b>The cat</b> knocked <i>${t}</i> off the shelf. ${tail}`,
+  catKnockTail:["It looked you dead in the eye while doing it.","Then it sat in the empty spot. Briefly.","It shows no remorse.","Classic cat."],
+  catVictim:["I was MID-CHAPTER!","Unbelievable. UNBELIEVABLE.","I have fur on my cover now.","Put me back. With dignity."],
+  sneeze1:'Aaa... aaa...',sneeze2:'AAACHOO!! 🤧',
+  catPurrInk:'🐈 Purrrr. The cat gives you 1 💧 (it found it under the sofa).',
+  catPets:['🐈 Purrrrr.','🐈 The cat allows this.','🐈 *slow blink*','🐈 Mrrp?','🐈 The cat is judging your shelving. Lovingly.'],
+  teaLines:['🍵 Still warm. Somehow always warm.','🍵 The tea is chamomile. The tea is always chamomile.','🍵 Please do not spill on the Cookbooks.'],
+  snackLines:['🍪 *crunch* You ate one. The books saw.','🍪 Library rule #1: no snacks. Library rule #2: see rule #1, but quietly.','🍪 The snack jar is half full. Optimist!'],
+  fernLines:['🪴 The fern rustles approvingly.','🪴 The fern is thriving. Unlike your houseplants.','🪴 Its name is Gerald.'],
+  noInk:'💧 Not enough ink for a hint. The books suggest… reading them.',allPlaced:'💡 Everything is already where it should be!',
+  whisper:(t,l)=>`💡 <i>${t}</i> whispers: "${l}"`,whisperLines:["I belong here. Trust me.","This spot. It's destiny.","Psst. Here."],
+  returned:(t,when,ex)=>`📬 <i>${t}</i> was returned ${when} late. Excuse: "${ex}"`,
+  lateWhen:['3 weeks','11 days','a fortnight','6 months','one (1) leap year'],
+  newGenre:(news,blurb)=>`🎉 <b>New genre in town:</b> ${news}! ${blurb}`,
+  shelvesGrew:'📐 <b>The shelves grew!</b> More books, more wishes, more drama.',
+  pickier:'😤 Books are getting <b>pickier</b>. Some now have TWO wishes!',
+  legendNow:'🌟 <b>Legendary</b> books (look for the glowing gold seal ★) can now appear. Extra wishes. Huge ink.',
+  dayDone:d=>`🌙 Day ${d} complete`,
+  perfectLines:['A perfect day! The books are writing you a thank-you note.','Flawless. Several books cried. Happily.','Perfect! Even the Encyclopedia said "acceptable".'],
+  almost:t=>`Almost! <i>${t}</i> is sulking. It'll get over it.`,grumpyN:n=>`${n} books went to sleep grumpy. They're writing angry diary entries.`,
+  sumHappy:'💖 Happy books (wishes granted)',sumRows:'✨ Shelves completed',sumLegend:'🌟 Legendary bonus',
+  sumPerfect:s=>`⭐ Perfect Day${s>1?` (streak ${s})`:''}`,sumCombo:'🔥 Best combo',sumMult:'🔖 Ink multiplier',total:'Total',
+  newDex:(n,h,a)=>`📖 <b>${n} new</b> in your Bookdex! (${h}/${a})`,streakLine:n=>`🔥 Perfect streak: <b>${n}</b>. Don't break it!`,
+  streakReset:b=>`Streak reset. Best: ${b} 🔥`,shopBtn:'🛍️ Shop',openDay:d=>`☀️ Open Day ${d}`,
+  replay:n=>`☀️ You already solved Bookle #${n}. This is a practice replay!`,
+  late:(n,l)=>`📅 Bookle #${n} from ${l}. Late solves get a ✓ but don't touch your streak.`,
+  share:(num,n,m,h,rank)=>`Bookle #${num} 📚\n${'💖'.repeat(n)}\n${n}/${n} happy · ${m} moves · ${h} hint${h===1?'':'s'}\n${rank}`,
+  dailyLines:['Every single book is happy. You are a menace to grumpiness.','The books have formed a fan club. You are the president.','Shelved to perfection. The cat is impressed (it will never say so).'],
+  dStreak:'🔥 Daily streak',lateNote:'(late solve, unchanged)',bestStreak:'🏅 Best streak',played:'📅 Played',
+  nextIn:(h,m,s)=>`Next Bookle in ${h}h ${m}m ${s}s`,calLabel:'Calendar',libBtn:'🏛️ Library',copyBtn:'📤 Copy result',
+  calTitle:'📅 Bookle Calendar',prevM:'Previous month',nextM:'Next month',solved:'✅ Solved',streakBest:'🔥 Streak · best',
+  calLegend:"📦 open · 🏆 Mind-Reader · 🎩 Head Librarian · 📖 Bookworm · 🐛 Intern<br>Dashed = solved late (doesn't count for the streak). Tap a day to play it.",
+  calCell:(n,r)=>`Bookle #${n}`+(r?` · ${r.m} moves · ${r.h} hints`:''),
+  dayLabel:(d,mi,months)=>`${months[mi].slice(0,3)} ${d}`,
+  copied:'📋 Copied! Go make your friends jealous.',
+  help:(all,c,st)=>`<h2>How to Bookle</h2>
+  <p>📦 Books return on the cart. Each one has a <b>wish</b> (or two, or three). Tap a book to read it.</p>
+  <p>🖐️ <b>Drag</b> books onto the shelves, or tap a book and then an empty slot. Drop one on another to <b>swap</b>.</p>
+  <p>🧩 The shelves have <b>exactly</b> enough room, so every book matters. Moving one book can upset its neighbors!</p>
+  <p>👀 "Next to" means directly <b>left or right</b>. 👇/👆 books care about the slot right below/above them.</p>
+  <p>💖 = happy, 💢 = grumpy. Leave grumpy books too long and they get… dramatic.</p>
+  <p>☀️ <b>Daily Bookle</b>: one puzzle a day, same for everyone.<br>🏛️ <b>My Library</b>: endless days, ink, upgrades, a cat. Collect ${all} books, ${c} charms and ${st} stickers in your 🎒.</p>`,
+  helpOk:"Let's shelve! 📚",
+  shopHead:'🛍️ Cozy Shop',shopHave:i=>`You have <b style="color:var(--accent)">${i} 💧</b> ink. New decor arrives tomorrow.`,owned:'Owned ✓',
+  delivered:['delivered! The books are gossiping about it.','acquired! Very cozy.','is here! Everyone pretends not to be excited.'],
+  collTitle:'🎒 Collection',tabBooks:'📖 Books',tabCharms:'🎀 Charms',tabStickers:'🏷️ Stickers',
+  dexBooks:(n,a,g)=>`${n} / ${a} books · 🌟 ${g} golden`,charmsHead:(n,a)=>`${n} / ${a} bookmark charms`,charmsSub:'Drop from perfect Library days and solved Dailies.',
+  stickersHead:(n,a)=>`${n} / ${a} stickers`,dexStats:(d,p,b)=>`Library day ${d} · ${p} perfect days · best streak ${b}🔥`,
+  dailySolved:(n,s)=>`#${n} solved ✓ · streak ${s}🔥 · tap to replay`,dailyOpen:n=>`#${n} · One puzzle a day. Same for everyone.`,
+  calTodo:n=>`${n} Bookle${n===1?'':'s'} waiting for you`,calAll:'Every Bookle solved ✓',
+  libSub:(d,i,dx,a,c,ca)=>`Day ${d} · ${i} 💧 · ${dx}/${a} books · ${c}/${ca} charms`,libNew:'Endless days, ink, cozy upgrades, a cat.',
+  footers:['Made with love, glue and a suspicious amount of tea.','No books were harmed. One was mildly offended.','Shh! This is a library. (Dancing is fine.)']
+};
+const t=(k,...a)=>{const v=isDE()&&DE.ui[k]!==undefined?DE.ui[k]:TX_EN[k];return typeof v==='function'?v(...a):v};
+const pickT=k=>pick(t(k));
+const LA=(en,key)=>isDE()&&DE[key]?DE[key]:en;          // whole arrays (tips, excuses, banners…)
+const capFirst=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const gName=g=>isDE()?DE.genres[g].name:G(g).name;
+const gF=(g,k)=>isDE()?DE.genres[g][k]:G(g)[k];           // blurb / happy / sad / tantrum
+const TITLE_DE={};
+if(DE)GENRE_ORDER.forEach(g=>G(g).titles.forEach((tt,i)=>{const d=DE.genres[g]&&DE.genres[g].titles[i];if(d)TITLE_DE[tt]=d}));
+const tTitle=tt=>(isDE()&&TITLE_DE[tt])||tt;               // titles stay English inside saves and dailies.js
+const dName=k=>isDE()?DE.decor[k].name:DECOR[k].name;
+const months=()=>LA(MONTHS_EN,'months');
+const dayLabel=n=>{const d=numDate(n);return t('dayLabel',d.getUTCDate(),d.getUTCMonth(),months())};
+const charmName=c=>isDE()&&DE.charms[c[0]]||c[2];
+const rarName=r=>isDE()?DE.rarity[r]:r.toUpperCase();
+const stName=st=>isDE()&&DE.stickers[st[0]]?DE.stickers[st[0]][0]:st[2];
+const stDesc=st=>isDE()&&DE.stickers[st[0]]?DE.stickers[st[0]][1]:st[3];
+const shopName=it=>isDE()&&DE.shop[it.id]?DE.shop[it.id][0]:it.name;
+const shopDesc=it=>isDE()&&DE.shop[it.id]?DE.shop[it.id][1]:it.desc;
+function fillDE(tpl,b,w){
+  const gg=w&&w.g?DE.genres[w.g]:null,sg=b?DE.genres[b.genre]:null,dd=w&&w.d?DE.decor[w.d]:null;
+  const v={G:gg&&gg.name,Gpl:gg&&gg.pl,einG:gg&&gg.ein,einemG:gg&&gg.einem,S:sg&&sg.name,Spl:sg&&sg.pl,einS:sg&&sg.ein,einemS:sg&&sg.einem,
+    D:dd&&dd.nom,denD:dd&&dd.acc,derD:dd&&dd.dat,De:w&&w.d?DECOR[w.d].emoji:''};
+  return capFirst(tpl.replace(/\{(\w+)\}/g,(m,k)=>v[k]||''));
+}
+const fillL=(tpl,b,w)=>isDE()?fillDE(tpl,b,w):fill(tpl,b,w);
+const wMood=w=>isDE()?DE.wish[w.type].mood:WISH[w.type].mood;
+const wRule=(w,b)=>isDE()?fillDE(DE.wish[w.type].rule,b,w):WISH[w.type].rule(w,b);
+// a book's line is stored in English (also in dailies.js); find which template each wish used, then rebuild it in German
+function tplIdx(b){
+  if(b._ti!==undefined)return b._ti;
+  const pool=w=>{const L=WISH[w.type].lines;return Array.isArray(L)?L:L[w.d]};
+  const rec=(i,rest)=>{
+    if(i===b.wishes.length)return rest===''?[]:null;
+    const w=b.wishes[i],ps=pool(w)||[];
+    for(let j=0;j<ps.length;j++){
+      let seg=fill(ps[j],b,w);seg=i===0?seg:(i===1?' Also, ':' AND ')+seg.replace(/^./,c=>c.toLowerCase());
+      if(rest.startsWith(seg)){const r=rec(i+1,rest.slice(seg.length));if(r)return [j].concat(r)}
+    }
+    return null;
+  };
+  return b._ti=rec(0,b.line||'');
+}
+function bookLine(b){
+  if(!isDE())return b.line;
+  const ti=tplIdx(b);if(!ti)return b.line;
+  return b.wishes.map((w,i)=>{const L=DE.wish[w.type].lines,ps=Array.isArray(L)?L:L[w.d];
+    const x=fillDE(ps[ti[i]],b,w);return i===0?x:(i===1?' Außerdem: ':' UND: ')+x}).join('');
+}
 
 /* ================= utils ================= */
 const $ = s=>document.querySelector(s);
@@ -578,6 +714,7 @@ if(!P.owned.includes('teacup'))P.owned.push('teacup');
 if(!P.charms||typeof P.charms!=='object')P.charms={};
 if(!P.stats||typeof P.stats!=='object')P.stats={};
 const D = Object.assign({last:0,streak:0,best:0,played:0,res:{}},store.get('daily',{}));
+LANG=P.lang||(/^de\b/i.test(navigator.language||'')?'de':'en');
 const saveP=()=>store.set('profile',P), saveD=()=>store.set('daily',D);
 const owns=id=>P.owned.includes(id);
 const stat=(k,n=1)=>{P.stats[k]=(P.stats[k]||0)+n;return P.stats[k]};
@@ -803,6 +940,8 @@ const SORTS=[
   {id:'wish',   label:'⇅ Wish',    key:b=>{const i=WCAT.findIndex(c=>c.types&&b.wishes.length&&c.types.includes(b.wishes[0].type));return i<0?99:i}},
 ];
 const sortMode=()=>SORTS.find(x=>x.id===P.sort)||SORTS[0];
+const catLabel=c=>isDE()?DE.wcat[c.id][0]:c.label, catTip=c=>isDE()?DE.wcat[c.id][1]:c.tip;
+const sortLabel=m=>isDE()?DE.sorts[m.id]:m.label;
 function sortedCart(ids){
   const m=sortMode();if(!m.key)return ids.map(id=>({id,group:null}));
   return ids.map((id,i)=>({id,i,k:m.key(S.books[id])})).sort((a,b)=>a.k-b.k||a.i-b.i).map(x=>({id:x.id,group:x.k}));
@@ -811,9 +950,9 @@ function renderFilters(){
   const el=$('#filters');if(!el)return;
   const cats=WCAT.map(c=>({c,n:S.books.filter(b=>inCat(b,c)).length})).filter(x=>x.n||x.c.id===wishFilter);
   if(wishFilter&&!cats.some(x=>x.c.id===wishFilter))wishFilter=null;
-  el.innerHTML=`<button class="fchip ${wishFilter?'':'on'}" data-f="">All<i>${S.books.length}</i></button>`+
-    cats.map(({c,n})=>`<button class="fchip ${c.id===wishFilter?'on':''}" data-f="${c.id}" title="${c.tip}">${c.label}<i>${n}</i></button>`).join('')+
-    `<button class="fchip sort" id="sortBtn" title="Sort the cart (tap to switch)">${sortMode().label}</button>`;
+  el.innerHTML=`<button class="fchip ${wishFilter?'':'on'}" data-f="">${t('filterAll')}<i>${S.books.length}</i></button>`+
+    cats.map(({c,n})=>`<button class="fchip ${c.id===wishFilter?'on':''}" data-f="${c.id}" title="${catTip(c)}">${catLabel(c)}<i>${n}</i></button>`).join('')+
+    `<button class="fchip sort" id="sortBtn" title="${t('sortTitle')}">${sortLabel(sortMode())}</button>`;
   el.querySelectorAll('.fchip[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f||null;wishFilter=f===wishFilter?null:f;SFX.tick();render()});
   $('#sortBtn').onclick=()=>{const i=SORTS.indexOf(sortMode());P.sort=SORTS[(i+1)%SORTS.length].id;saveP();SFX.tick();render()};
 }
@@ -840,7 +979,7 @@ function render(){
   const slotH=Math.min(92,Math.max(68,Math.floor((Math.min(window.innerWidth,560)-60)/cols*1.75)));
   document.documentElement.style.setProperty('--slotH',slotH+'px');
   const ch=$('#colhead');ch.style.gridTemplateColumns=`repeat(${cols},1fr)`;
-  ch.innerHTML=Array.from({length:cols},(_,c)=>`<span>${c===0?'🪟 window':c===cols-1?'🤫 quiet':''}</span>`).join('');
+  ch.innerHTML=Array.from({length:cols},(_,c)=>`<span>${c===0?t('colWindow'):c===cols-1?t('colQuiet'):''}</span>`).join('');
   const sel=S.sel!=null?S.books[S.sel]:null;
   const wanted=new Set(sel?sel.wishes.filter(w=>w.type==='near').map(w=>w.d):[]);
   shelfEl.innerHTML='';
@@ -851,7 +990,7 @@ function render(){
       const s=document.createElement('div');s.className='slot'+(c===0?' sunny':'')+(c===cols-1?' quiet':'');s.dataset.idx=i;
       if(sel&&!cell)s.classList.add('target');
       if(isB(cell)){const be=bookEl(cell,'shelf');if(wishFilter)be.classList.add(passes(cell)?'match':'dim');s.appendChild(be)}
-      else if(cell&&cell.t==='decor'){const d=document.createElement('div');d.className='decor '+cell.kind+(wanted.has(cell.kind)?' wanted':'');d.textContent=DECOR[cell.kind].emoji;d.dataset.decor=cell.kind;d.title=DECOR[cell.kind].name;s.appendChild(d)}
+      else if(cell&&cell.t==='decor'){const d=document.createElement('div');d.className='decor '+cell.kind+(wanted.has(cell.kind)?' wanted':'');d.textContent=DECOR[cell.kind].emoji;d.dataset.decor=cell.kind;d.title=dName(cell.kind);s.appendChild(d)}
       row.appendChild(s);
     }
     shelfEl.appendChild(row);
@@ -863,8 +1002,8 @@ function render(){
     if(group!=null&&n&&group!==lastG){const d=document.createElement('span');d.className='cdiv';cartEl.appendChild(d)}
     lastG=group;cartEl.appendChild(bookEl(S.books[id],'cart'));
   });
-  if(!S.cart.length)cartEl.innerHTML=`<div class="empty">${allHappy()?'Everyone is happy! ✨':'Cart empty! Drop books here to un-shelve them.'}</div>`;
-  else if(!shown.length)cartEl.innerHTML=`<div class="empty">No books like that on the cart. 🧐<br><small>Tap “All” to see everyone.</small></div>`;
+  if(!S.cart.length)cartEl.innerHTML=`<div class="empty">${allHappy()?t('cartEmptyHappy'):t('cartEmpty')}</div>`;
+  else if(!shown.length)cartEl.innerHTML=`<div class="empty">${t('cartNone')}<br><small>${t('cartNoneSub')}</small></div>`;
   renderFilters();
   const room=$('#room');room.classList.toggle('party',S.party);room.classList.toggle('disco',S.mode==='lib'&&owns('disco'));
   const li=$('#lights');li.classList.toggle('on',S.mode==='lib'&&owns('lights'));
@@ -874,7 +1013,7 @@ function render(){
 function renderHud(){
   const happy=S.books.filter(b=>b.happy).length,n=S.books.length;
   $('#progFill').style.width=(happy/n*100)+'%';
-  $('#progTxt').textContent=(S.mode==='daily'?`Daily #${S.num}`:`Day ${P.day}`)+` · 💖 ${happy} / ${n} happy`+(S.mode==='daily'?` · ${S.moves} moves`:'')+(S.combo>=2?` · 🔥×${S.combo}`:'');
+  $('#progTxt').textContent=t('prog',S.mode==='daily',S.num,P.day,happy,n,S.moves,S.combo);
   $('#inkLbl').textContent='💧 '+P.ink;
   $('#inkLbl').style.display=S.mode==='daily'?'none':'';
   $('#shopBtn').style.display=S.mode==='daily'?'none':'';
@@ -882,22 +1021,22 @@ function renderHud(){
   $('#musBtn').classList.toggle('off',!P.music);
   $('#dexDot').classList.toggle('on',!!P.newColl);
   const shownN=S.cart.filter(id=>passes(S.books[id])).length;
-  $('#cartLabel').textContent=(S.mode==='daily'?'📦 Today\'s returns':'📦 Returns cart')+` · ${wishFilter?`${shownN} of ${S.cart.length}`:S.cart.length}`;
+  $('#cartLabel').textContent=(S.mode==='daily'?t('cartDaily'):t('cartLib'))+` · ${wishFilter?t('ofN',shownN,S.cart.length):S.cart.length}`;
   const cb=$('#closeBtn');
-  if(S.mode==='daily'){cb.textContent=S.done?'📤 Share result':'✨ Make everyone happy';cb.disabled=!S.done;cb.classList.toggle('pulse',S.done)}
-  else{cb.textContent=S.cart.length?`📦 ${S.cart.length} book${S.cart.length>1?'s':''} left`:(happy===n?'🌙 Close for the night ✨':'🌙 Close for the night');cb.disabled=S.cart.length>0;cb.classList.toggle('pulse',!S.cart.length&&happy===n)}
-  $('#hintBtn').textContent=S.mode==='daily'?'💡 Hint':'💡 Hint · 5💧';
+  if(S.mode==='daily'){cb.textContent=S.done?t('shareBtn'):t('makeHappy');cb.disabled=!S.done;cb.classList.toggle('pulse',S.done)}
+  else{cb.textContent=S.cart.length?t('booksLeft',S.cart.length):(happy===n?t('closeNight')+' ✨':t('closeNight'));cb.disabled=S.cart.length>0;cb.classList.toggle('pulse',!S.cart.length&&happy===n)}
+  $('#hintBtn').textContent=S.mode==='daily'?t('hintDaily'):t('hintLib');
   $('#hintBtn').disabled=S.done;
 }
 let tipI=0;
 function renderPanel(){
   const b=S.sel!=null?S.books[S.sel]:null;
-  if(!b){panelEl.innerHTML=`<div class="tip">📜 <strong>Librarian's note:</strong><br>${TIPS[tipI%TIPS.length]}</div>`;return}
-  const where=b.pos<0?'Waiting on the cart':(b.happy?'Happy on the shelf 💖':'Grumpy on the shelf 💢');
-  const rules=b.wishes.map(w=>{const ok=b.pos>=0&&wishOk(b,b.pos,w);return `<div class="rule ${ok?'ok':''}"><span>${WISH[w.type].icon(w,b)}</span><span><b>${ok?'✓ ':''}${esc(WISH[w.type].rule(w,b))}</b></span></div>`}).join('');
-  panelEl.innerHTML=`<div class="pb"></div><div style="flex:1;min-width:0"><h3>${b.legend?'🌟 ':''}${esc(b.title)}</h3>
-    <div class="meta"><span class="tag" style="background:${G(b.genre).color}55">${G(b.genre).emoji} ${G(b.genre).name}</span>${b.wishes.map(w=>`<span class="tag">${WISH[w.type].mood}</span>`).join('')}${b.legend?'<span class="tag" style="background:#ffd75e88">Legendary</span>':''}</div>
-    <p class="quote">“${esc(b.line)}”</p>${rules}<div class="rule" style="margin-top:4px">${where}</div></div>`;
+  if(!b){const tips=LA(TIPS,'tips');panelEl.innerHTML=`<div class="tip">📜 <strong>${t('note')}</strong><br>${tips[tipI%tips.length]}</div>`;return}
+  const where=b.pos<0?t('whereCart'):(b.happy?t('whereHappy'):t('whereGrumpy'));
+  const rules=b.wishes.map(w=>{const ok=b.pos>=0&&wishOk(b,b.pos,w);return `<div class="rule ${ok?'ok':''}"><span>${WISH[w.type].icon(w,b)}</span><span><b>${ok?'✓ ':''}${esc(wRule(w,b))}</b></span></div>`}).join('');
+  panelEl.innerHTML=`<div class="pb"></div><div style="flex:1;min-width:0"><h3>${b.legend?'🌟 ':''}${esc(tTitle(b.title))}</h3>
+    <div class="meta"><span class="tag" style="background:${G(b.genre).color}55">${G(b.genre).emoji} ${gName(b.genre)}</span>${b.wishes.map(w=>`<span class="tag">${wMood(w)}</span>`).join('')}${b.legend?`<span class="tag" style="background:#ffd75e88">${t('legendary')}</span>`:''}</div>
+    <p class="quote">“${esc(bookLine(b))}”</p>${rules}<div class="rule" style="margin-top:4px">${where}</div></div>`;
   panelEl.querySelector('.pb').appendChild(bookEl(b,'panel'));
 }
 function allHappy(){return S.books.every(b=>b.happy)}
@@ -908,11 +1047,11 @@ function showTip(el){
   const b=S&&S.books[+el.dataset.id];if(!b){hideTip();return}
   const g=G(b.genre),shelved=b.pos>=0;
   const rows=b.wishes.map(w=>{const ok=shelved&&wishOk(b,b.pos,w);
-    return `<div class="hw ${shelved?(ok?'ok':'no'):''}"><span class="ic">${WISH[w.type].icon(w,b)}</span><span><b>${shelved?(ok?'✓ ':'✗ '):''}${esc(WISH[w.type].rule(w,b))}</b></span></div>`}).join('');
+    return `<div class="hw ${shelved?(ok?'ok':'no'):''}"><span class="ic">${WISH[w.type].icon(w,b)}</span><span><b>${shelved?(ok?'✓ ':'✗ '):''}${esc(wRule(w,b))}</b></span></div>`}).join('');
   htip.style.setProperty('--tc',g.color);
-  htip.innerHTML=`<h4>${esc(b.title)}</h4>
-    <div class="hg"><span class="tag" style="background:${g.color}55">${g.emoji} ${g.name}</span>${b.legend?'<span class="tag" style="background:#ffd75e88">★ Legendary</span>':''}${b.wishes.map(w=>`<span class="tag">${WISH[w.type].mood}</span>`).join('')}</div>
-    ${rows}<div class="hs">${!shelved?'📦 On the cart':b.happy?'💖 Happy':'💢 Grumpy'} · <span style="color:var(--muted);font-weight:400">${esc(g.blurb)}</span></div>`;
+  htip.innerHTML=`<h4>${esc(tTitle(b.title))}</h4>
+    <div class="hg"><span class="tag" style="background:${g.color}55">${g.emoji} ${gName(b.genre)}</span>${b.legend?`<span class="tag" style="background:#ffd75e88">★ ${t('legendary')}</span>`:''}${b.wishes.map(w=>`<span class="tag">${wMood(w)}</span>`).join('')}</div>
+    ${rows}<div class="hs">${!shelved?t('tipCart'):b.happy?t('tipHappy'):t('tipGrumpy')} · <span style="color:var(--muted);font-weight:400">${esc(gF(b.genre,'blurb'))}</span></div>`;
   const r=el.getBoundingClientRect(),tw=htip.offsetWidth,th=htip.offsetHeight,vw=innerWidth,vh=innerHeight;
   let x=Math.min(Math.max(8,r.left+r.width/2-tw/2),vw-tw-8),y=r.top-th-10;
   if(y<8)y=Math.min(vh-th-8,r.bottom+10);
@@ -970,7 +1109,7 @@ function banner(text,sub){const b=document.createElement('div');b.className='ban
 function sticker(id){
   if(P.stickers.includes(id))return;const s=STICKERS.find(x=>x[0]===id);if(!s)return;
   P.stickers.push(id);P.newColl=true;saveP();
-  setTimeout(()=>{SFX.sparkle();toast(`🏷️ <b>Sticker unlocked:</b> ${s[1]} ${esc(s[2])} <span style="color:var(--muted)">· ${esc(s[3])}</span>`,4200,'stk');if(S)renderHud()},600);
+  setTimeout(()=>{SFX.sparkle();toast(`🏷️ <b>${t('stickerUnlocked')}</b> ${s[1]} ${esc(stName(s))} <span style="color:var(--muted)">· ${esc(stDesc(s))}</span>`,4200,'stk');if(S)renderHud()},600);
 }
 function checkCollStickers(){
   const d=P.dex.length;if(d>=25)sticker('dex25');if(d>=50)sticker('dex50');if(d>=ALL_TITLES)sticker('dexall');
@@ -984,11 +1123,11 @@ function rollCharm(){
   if(dupe)P.ink+=5;
   saveP();checkCollStickers();return {ch,dupe};
 }
-function revealHTML(id){return `<div class="reveal" id="${id}"><div class="gift">🎁</div><div style="font-weight:600;margin-top:4px">A bookmark charm!</div></div>`}
+function revealHTML(id){return `<div class="reveal" id="${id}"><div class="gift">🎁</div><div style="font-weight:600;margin-top:4px">${t('charmGift')}</div></div>`}
 function playReveal(id,res){
   SFX.gift();
-  setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const [,e,name,rar]=res.ch;
-    el.innerHTML=`<div class="got">${e}</div><div style="font-weight:700">${esc(name)}</div><div class="tag" style="display:inline-block;margin-top:4px">${rar.toUpperCase()}</div>${res.dupe?'<div style="font-size:13px;color:var(--muted);margin-top:4px">Duplicate → +5 💧</div>':'<div style="font-size:13px;color:var(--good);margin-top:4px;font-weight:600">NEW!</div>'}`;
+  setTimeout(()=>{const el=document.getElementById(id);if(!el)return;const [,e,,rar]=res.ch;
+    el.innerHTML=`<div class="got">${e}</div><div style="font-weight:700">${esc(charmName(res.ch))}</div><div class="tag" style="display:inline-block;margin-top:4px">${rarName(rar)}</div>${res.dupe?`<div style="font-size:13px;color:var(--muted);margin-top:4px">${t('duplicate')}</div>`:`<div style="font-size:13px;color:var(--good);margin-top:4px;font-weight:600">${t('isNew')}</div>`}`;
     const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+30,[e,'✨','⭐'],rar==='common'?8:16);if(rar!=='common')SFX.fanfare();else SFX.sparkle()},900);
 }
 
@@ -1004,7 +1143,7 @@ function evalAll(){
 }
 function place(id,idx){
   const b=S.books[id],cell=S.grid[idx];
-  if(cell&&cell.t==='decor'){SFX.nope();if(cell.kind==='cat')toast('🐈 The cat refuses to move. It was here first.',2400);render();return}
+  if(cell&&cell.t==='decor'){SFX.nope();if(cell.kind==='cat')toast(t('catRefuses'),2400);render();return}
   if(b.pos===idx){S.sel=null;render();return}
   const from=b.pos;
   if(isB(cell)){
@@ -1030,15 +1169,15 @@ function afterMove(b){
     const r=rectOf(b.id);
     if(b.happy){
       SFX.happy(S.combo);
-      say(b.id,pick(G(b.genre).happy.concat(GENERIC_HAPPY)));
+      say(b.id,pick(gF(b.genre,'happy').concat(LA(GENERIC_HAPPY,'genericHappy'))));
       if(r){burst(r.left+r.width/2,r.top,['💖','✨','💕','⭐'],b.legend?14:6+Math.min(S.combo,8));
-        if(S.combo>=2)setTimeout(()=>ftxt(r.left+r.width/2,r.top-30,`${COMBO_WORDS[Math.min(S.combo,8)]} ×${S.combo}`,S.combo>=5?'big':''),200)}
+        if(S.combo>=2)setTimeout(()=>ftxt(r.left+r.width/2,r.top-30,`${LA(COMBO_WORDS,'combo')[Math.min(S.combo,8)]} ×${S.combo}`,S.combo>=5?'big':''),200)}
       animBook(b.id,'joy',600);
       sticker('smile');
       if(S.combo>=5)sticker('combo5');if(S.combo>=8)sticker('combo8');
-      if(b.legend){sticker('legend');if(!P.gold.includes(b.title)){P.gold.push(b.title);saveP();checkCollStickers();setTimeout(()=>toast(`🌟 <b>Golden edition</b> of <i>${esc(b.title)}</i> added to your Bookdex!`,3600),900)}}
+      if(b.legend){sticker('legend');if(!P.gold.includes(b.title)){P.gold.push(b.title);saveP();checkCollStickers();setTimeout(()=>toast(t('golden',esc(tTitle(b.title))),3600),900)}}
     } else {
-      SFX.grump();say(b.id,pick(G(b.genre).sad.concat(GENERIC_SAD)),false,true);animBook(b.id,'shake',400);
+      SFX.grump();say(b.id,pick(gF(b.genre,'sad').concat(LA(GENERIC_SAD,'genericSad'))),false,true);animBook(b.id,'shake',400);
     }
   }
   // ripple reactions on neighbors whose mood changed
@@ -1047,7 +1186,7 @@ function afterMove(b){
     if(o===b||o.pos<0||before[o.id]===o.happy)return;
     const r=rectOf(o.id);if(!r)return;rip++;
     if(o.happy){burst(r.left+r.width/2,r.top,['💖','✨'],4);animBook(o.id,'joy',600)}
-    else{burst(r.left+r.width/2,r.top,['💢'],2);animBook(o.id,'shake',400);if(rip===1)setTimeout(()=>say(o.id,pick(["Hey! I was comfy!","Ugh, new neighbor.","Who invited THEM?","I liked it before.","Rude.","Excuse me, I was HAPPY."]),true,true),b?800:0)}
+    else{burst(r.left+r.width/2,r.top,['💢'],2);animBook(o.id,'shake',400);if(rip===1)setTimeout(()=>say(o.id,pick(LA(RIPPLE,'ripple')),true,true),b?800:0)}
   });
   if(rip&&b)setTimeout(SFX.ripple,180);
   checkRows();
@@ -1062,7 +1201,7 @@ function checkRows(){
       const rowEl=shelfEl.children[r];if(!rowEl)continue;
       rowEl.classList.add('shine');setTimeout(()=>rowEl.classList.remove('shine'),1100);
       const rr=rowEl.getBoundingClientRect();
-      setTimeout(()=>{SFX.row();ftxt(rr.left+rr.width/2,rr.top+rr.height/2-20,'Shelf complete! ✨','big');
+      setTimeout(()=>{SFX.row();ftxt(rr.left+rr.width/2,rr.top+rr.height/2-20,t('shelfComplete'),'big');
         if(S.mode==='lib'&&!S.rowAward[r]){S.rowAward[r]=true;S.rowBonus+=3;setTimeout(()=>ftxt(rr.left+rr.width/2,rr.top+rr.height/2+10,'+3 💧','ink'),300)}},350);
       if(stat('rows')>=25)sticker('rows25');saveP();
     } else if(!full)S.rowDone[r]=false;
@@ -1071,9 +1210,9 @@ function checkRows(){
 function celebrate(){
   if(!S.wasAll)return;
   S.party=true;MUS.party=true;render();
-  SFX.fanfare();confetti(110);banner(pick(BANNERS),`All ${S.books.length} books are happy!`);
+  SFX.fanfare();confetti(110);banner(pick(LA(BANNERS,'banners')),t('allHappyBanner',S.books.length));
   const r=$('#room').getBoundingClientRect();for(let i=0;i<6;i++)setTimeout(()=>burst(r.left+Math.random()*r.width,r.top+Math.random()*r.height*.8,['💖','✨','🎉','📚','⭐','🎶'],8),i*140);
-  setTimeout(()=>{const hb=S.books.filter(b=>b.pos>=0);for(let i=0;i<3&&hb.length;i++){const b=hb.splice(Math.floor(Math.random()*hb.length),1)[0];setTimeout(()=>say(b.id,pick(["WOOOO! 🎶","This is my JAM!","Group hug!!","Best. Shelf. EVER.","*breakdances*","I love you all!","Look at me GO!"]),true),i*700)}},900);
+  setTimeout(()=>{const hb=S.books.filter(b=>b.pos>=0);for(let i=0;i<3&&hb.length;i++){const b=hb.splice(Math.floor(Math.random()*hb.length),1)[0];setTimeout(()=>say(b.id,pick(LA(PARTY,'party')),true),i*700)}},900);
   if(S.mode==='lib'&&owns('disco'))sticker('disco');
 }
 function checkState(){
@@ -1081,7 +1220,7 @@ function checkState(){
   if(all&&!S.wasAll){
     S.wasAll=true;setTimeout(celebrate,350);
     if(S.mode==='daily'&&!S.done){S.done=true;setTimeout(finishDaily,3200)}
-    else if(S.mode==='lib')setTimeout(()=>toast('✨ <b>Everyone is happy!</b> Close for the night to collect a Perfect Day bonus.'),2800);
+    else if(S.mode==='lib')setTimeout(()=>toast(t('everyoneHappy')),2800);
   } else if(!all){S.wasAll=false;if(S.party){S.party=false;MUS.party=false;render()}}
   if(S.mode==='lib'&&!S.cart.length&&!S.catDone&&S.grid.some(c=>c&&c.kind==='cat')){
     S.catDone=true;
@@ -1092,8 +1231,8 @@ function checkState(){
         const v=pick(vict);S.grid[v.pos]=null;v.pos=-1;S.cart.push(v.id);
         SFX.meow();noise(.15,.25,.2,'bandpass',800);evalAll();S.combo=0;S.rowDone={};checkState();render();
         stat('catKnocks');sticker('catvictim');saveP();
-        toast(`🐈 <b>The cat</b> knocked <i>${esc(v.title)}</i> off the shelf. ${pick(["It looked you dead in the eye while doing it.","Then it sat in the empty spot. Briefly.","It shows no remorse.","Classic cat."])}`);
-        setTimeout(()=>say(v.id,pick(["I was MID-CHAPTER!","Unbelievable. UNBELIEVABLE.","I have fur on my cover now.","Put me back. With dignity."]),false,true),300);
+        toast(t('catKnock',esc(tTitle(v.title)),pickT('catKnockTail')));
+        setTimeout(()=>say(v.id,pickT('catVictim'),false,true),300);
       },1100);
     }
   }
@@ -1101,20 +1240,21 @@ function checkState(){
 
 /* ================= grumpy drama ================= */
 function drama(b,tantrum){
-  if(tantrum){b.tantrumDone=true;SFX.boing();animBook(b.id,'flip',1500);say(b.id,G(b.genre).tantrum,false,true);sticker('tantrum');return}
+  if(tantrum){b.tantrumDone=true;SFX.boing();animBook(b.id,'flip',1500);say(b.id,gF(b.genre,'tantrum'),false,true);sticker('tantrum');return}
   const w=b.wishes.find(w=>!wishOk(b,b.pos,w));if(!w)return;
   const x=ctx(b,b.pos,w);
   if(w.type==='dislike'){const nb=[x.L,x.R].find(n=>isB(n)&&n.genre===w.g);
-    if(nb){const d=pick(ARGUE);say(b.id,d[0],false,true);animBook(b.id,'shake',400);setTimeout(()=>{say(nb.id,d[1],true,true);animBook(nb.id,'jump',600)},1400);sticker('argue');return}}
+    if(nb){const d=pick(LA(ARGUE,'argue'));say(b.id,d[0],false,true);animBook(b.id,'shake',400);setTimeout(()=>{say(nb.id,d[1],true,true);animBook(nb.id,'jump',600)},1400);sticker('argue');return}}
   if(w.type==='rowOnly'){const nb=x.row.find(n=>isB(n)&&n!==b&&n.genre===b.genre);
-    if(nb){const d=pick(ROWFIGHT);say(b.id,fill(d[0],b,w),false,true);animBook(b.id,'shake',400);setTimeout(()=>{say(nb.id,fill(d[1],b,w),true,true);animBook(nb.id,'shake',400)},1400);sticker('argue');return}}
-  if(w.type==='nocat'){say(b.id,'Aaa... aaa...',false,true);SFX.sneeze();
-    setTimeout(()=>{say(b.id,'AAACHOO!! 🤧',false,true);animBook(b.id,'jump',600);const r=rectOf(b.id);if(r)burst(r.left+r.width/2,r.top+20,['💦','💨','✨'],9);
+    if(nb){const d=pick(LA(ROWFIGHT,'rowfight'));say(b.id,fillL(d[0],b,w),false,true);animBook(b.id,'shake',400);setTimeout(()=>{say(nb.id,fillL(d[1],b,w),true,true);animBook(nb.id,'shake',400)},1400);sticker('argue');return}}
+  if(w.type==='nocat'){say(b.id,t('sneeze1'),false,true);SFX.sneeze();
+    setTimeout(()=>{say(b.id,t('sneeze2'),false,true);animBook(b.id,'jump',600);const r=rectOf(b.id);if(r)burst(r.left+r.width/2,r.top+20,['💦','💨','✨'],9);
       const cat=document.querySelector('.decor.cat');if(cat){const cr=cat.getBoundingClientRect();setTimeout(()=>{SFX.meow();burst(cr.left+cr.width/2,cr.top,['😾','💢'],3)},400)}},520);
     stat('sneezes');sticker('sneeze');saveP();return}
   if(w.type==='alone'){[x.L,x.R].filter(isB).forEach(n=>animBook(n.id,'shake',400))}
   const dd=DRAMA[w.type]||{act:'shake',lines:GENERIC_SAD};
-  say(b.id,fill(pick(dd.lines),b,w),false,true);animBook(b.id,dd.act,dd.act==='tremble'?1200:1600);
+  const dl=isDE()?(DE.drama[w.type==='leftOf'?'like':w.type]||DE.genericSad):dd.lines;
+  say(b.id,fillL(pick(dl),b,w),false,true);animBook(b.id,dd.act,dd.act==='tremble'?1200:1600);
 }
 setInterval(()=>{
   if(!S||drag||S.party||!$('#modal').classList.contains('hidden')||!$('#title').classList.contains('hidden'))return;
@@ -1172,7 +1312,7 @@ document.addEventListener('pointerup',e=>{
   }
   if(S.sel===d.id){S.sel=null;render();return}
   S.sel=d.id;const b=S.books[d.id];SFX.pick(b.genre);render();
-  setTimeout(()=>say(d.id,b.line.length>80?b.line.slice(0,78)+'…':b.line),10);
+  const ln=bookLine(b);setTimeout(()=>say(d.id,ln.length>80?ln.slice(0,78)+'…':ln),10);
 });
 document.addEventListener('pointercancel',()=>{if(drag&&drag.ghost)drag.ghost.remove();drag=null;if(S)render()});
 shelfEl.addEventListener('click',e=>{
@@ -1180,12 +1320,12 @@ shelfEl.addEventListener('click',e=>{
   if(dc){
     const r=dc.getBoundingClientRect(),k=dc.dataset.decor;
     if(k==='cat'){SFX.purr();burst(r.left+r.width/2,r.top,['💗','💤','🐾'],6);if(stat('pets')>=10)sticker('pet10');saveP();
-      if(S.mode==='lib'&&!S.petted){S.petted=true;P.ink+=1;saveP();renderHud();bumpInk();toast('🐈 Purrrr. The cat gives you 1 💧 (it found it under the sofa).',3000)}
-      else toast(pick(['🐈 Purrrrr.','🐈 The cat allows this.','🐈 *slow blink*','🐈 Mrrp?','🐈 The cat is judging your shelving. Lovingly.']),2200)}
-    else if(k==='teacup'){tone(1400,0,.15,'sine',.05);tone(1800,.08,.2,'sine',.04);toast(pick(['🍵 Still warm. Somehow always warm.','🍵 The tea is chamomile. The tea is always chamomile.','🍵 Please do not spill on the Cookbooks.']),2200)}
-    else if(k==='snacks'){noise(0,.08,.15,'bandpass',2500);tone(600,.1,.1,'triangle',.08);toast(pick(['🍪 *crunch* You ate one. The books saw.','🍪 Library rule #1: no snacks. Library rule #2: see rule #1, but quietly.','🍪 The snack jar is half full. Optimist!']),2200)}
+      if(S.mode==='lib'&&!S.petted){S.petted=true;P.ink+=1;saveP();renderHud();bumpInk();toast(t('catPurrInk'),3000)}
+      else toast(pickT('catPets'),2200)}
+    else if(k==='teacup'){tone(1400,0,.15,'sine',.05);tone(1800,.08,.2,'sine',.04);toast(pickT('teaLines'),2200)}
+    else if(k==='snacks'){noise(0,.08,.15,'bandpass',2500);tone(600,.1,.1,'triangle',.08);toast(pickT('snackLines'),2200)}
     else if(k==='lamp'){tone(900,0,.05,'square',.04);dc.style.filter='grayscale(1) brightness(.6)';setTimeout(()=>{dc.style.filter='';tone(1200,0,.05,'square',.04)},600)}
-    else if(k==='fern'){noise(0,.3,.08,'bandpass',4000);toast(pick(['🪴 The fern rustles approvingly.','🪴 The fern is thriving. Unlike your houseplants.','🪴 Its name is Gerald.']),2200)}
+    else if(k==='fern'){noise(0,.3,.08,'bandpass',4000);toast(pickT('fernLines'),2200)}
     dc.animate([{transform:'scale(1)'},{transform:'scale(1.3) rotate(-8deg)'},{transform:'scale(1)'}],{duration:350});
     return;
   }
@@ -1198,10 +1338,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#modal').cla
 /* ================= hints ================= */
 $('#hintBtn').addEventListener('click',()=>{
   if(S.done)return;
-  if(S.mode==='lib'&&P.ink<5){SFX.nope();toast('💧 Not enough ink for a hint. The books suggest… reading them.');return}
+  if(S.mode==='lib'&&P.ink<5){SFX.nope();toast(t('noInk'));return}
   let cands=S.books.filter(b=>!b.happy&&b.pos!==S.sol[b.id]);
   if(!cands.length)cands=S.books.filter(b=>b.pos!==S.sol[b.id]);
-  if(!cands.length){toast('💡 Everything is already where it should be!');return}
+  if(!cands.length){toast(t('allPlaced'));return}
   cands.sort((a,b)=>(a.pos<0?0:1)-(b.pos<0?0:1));
   const b=cands[0],target=S.sol[b.id],occ=S.grid[target];
   if(S.mode==='lib'){P.ink-=5;saveP()}
@@ -1209,7 +1349,7 @@ $('#hintBtn').addEventListener('click',()=>{
   if(isB(occ)&&occ!==b){S.grid[target]=null;occ.pos=-1;S.cart.push(occ.id)}
   S.hinting=true;place(b.id,target);S.hinting=false;S.moves--;
   renderHud();
-  toast(`💡 <i>${esc(b.title)}</i> whispers: "${pick(["I belong here. Trust me.","This spot. It's destiny.","Psst. Here."])}"`,2600);
+  toast(t('whisper',esc(tTitle(b.title)),pickT('whisperLines')),2600);
 });
 
 /* ================= day flow ================= */
@@ -1217,12 +1357,12 @@ function startLib(){
   const prevSize=P.day>1?libSize(P.day-1).join('x'):null;
   generate(libCfg(),Math.random);
   $('#title').classList.add('hidden');MUS.party=false;render();unlockAudio();
-  setTimeout(()=>toast(`📬 <i>${esc(pick(S.books).title)}</i> was returned ${pick(['3 weeks','11 days','a fortnight','6 months','one (1) leap year'])} late. Excuse: "${pick(EXCUSES)}"`,5200),500);
+  setTimeout(()=>toast(t('returned',esc(tTitle(pick(S.books).title)),pickT('lateWhen'),pick(LA(EXCUSES,'excuses'))),5200),500);
   const nG=libGenres(P.day);
-  if(nG>P.gSeen){const news=GENRE_ORDER.slice(P.gSeen,nG).map(g=>`${G(g).emoji} ${G(g).name}`).join(', ');P.gSeen=nG;saveP();setTimeout(()=>toast(`🎉 <b>New genre in town:</b> ${news}! ${G(GENRE_ORDER[nG-1]).blurb}`,5200),1600)}
-  if(prevSize&&prevSize!==libSize(P.day).join('x'))setTimeout(()=>toast(`📐 <b>The shelves grew!</b> More books, more wishes, more drama.`,4500),2700);
-  if(P.day===3)setTimeout(()=>toast(`😤 Books are getting <b>pickier</b>. Some now have TWO wishes!`,4500),3800);
-  if(P.day===4)setTimeout(()=>toast(`🌟 <b>Legendary</b> books (look for the glowing gold seal ★) can now appear. Extra wishes. Huge ink.`,4500),3800);
+  if(nG>P.gSeen){const news=GENRE_ORDER.slice(P.gSeen,nG).map(g=>`${G(g).emoji} ${gName(g)}`).join(', ');P.gSeen=nG;saveP();setTimeout(()=>toast(t('newGenre',news,gF(GENRE_ORDER[nG-1],'blurb')),5200),1600)}
+  if(prevSize&&prevSize!==libSize(P.day).join('x'))setTimeout(()=>toast(t('shelvesGrew'),4500),2700);
+  if(P.day===3)setTimeout(()=>toast(t('pickier'),4500),3800);
+  if(P.day===4)setTimeout(()=>toast(t('legendNow'),4500),3800);
   if(P.day>=10)sticker('day10');
   if(!P.help){P.help=true;saveP();setTimeout(showHelp,300)}
 }
@@ -1243,20 +1383,20 @@ function closeDay(){
   if(perfect){sticker('perfect');if(P.streak>=3)sticker('streak3');if(P.streak>=7)sticker('streak7');if(S.hints===0&&dayWas>=3)sticker('nohint')}
   SFX.coin();
   const grumps=S.books.filter(b=>!b.happy);
-  openModal(`<h2>🌙 Day ${dayWas} complete</h2>
+  openModal(`<h2>${t('dayDone',dayWas)}</h2>
     <div class="stars">${[0,1,2].map(i=>`<span style="animation-delay:${i*.18}s;${i<stars?'':'filter:grayscale(1);opacity:.35'}">⭐</span>`).join('')}</div>
-    <p style="text-align:center;margin:4px 0 12px">${perfect?pick(['A perfect day! The books are writing you a thank-you note.','Flawless. Several books cried. Happily.','Perfect! Even the Encyclopedia said "acceptable".']):grumps.length===1?`Almost! <i>${esc(grumps[0].title)}</i> is sulking. It'll get over it.`:`${grumps.length} books went to sleep grumpy. They're writing angry diary entries.`}</p>
-    <div class="sumrow"><span>💖 Happy books (wishes granted)</span><b>+${base}</b></div>
-    ${rows?`<div class="sumrow"><span>✨ Shelves completed</span><b>+${rows}</b></div>`:''}
-    ${leg?`<div class="sumrow"><span>🌟 Legendary bonus</span><b>+${leg}</b></div>`:''}
-    ${perfect?`<div class="sumrow"><span>⭐ Perfect Day${P.streak>1?` (streak ${P.streak})`:''}</span><b>+${bonus}</b></div>`:''}
-    ${S.maxCombo>=3?`<div class="sumrow"><span>🔥 Best combo</span><b>×${S.maxCombo}</b></div>`:''}
-    ${mult>1?`<div class="sumrow"><span>🔖 Ink multiplier</span><b>×${mult.toFixed(2)}</b></div>`:''}
-    <div class="sumrow" style="font-size:18px"><span><b style="color:var(--ink)">Total</b></span><b id="inkCount">+0 💧</b></div>
+    <p style="text-align:center;margin:4px 0 12px">${perfect?pickT('perfectLines'):grumps.length===1?t('almost',esc(tTitle(grumps[0].title))):t('grumpyN',grumps.length)}</p>
+    <div class="sumrow"><span>${t('sumHappy')}</span><b>+${base}</b></div>
+    ${rows?`<div class="sumrow"><span>${t('sumRows')}</span><b>+${rows}</b></div>`:''}
+    ${leg?`<div class="sumrow"><span>${t('sumLegend')}</span><b>+${leg}</b></div>`:''}
+    ${perfect?`<div class="sumrow"><span>${t('sumPerfect',P.streak)}</span><b>+${bonus}</b></div>`:''}
+    ${S.maxCombo>=3?`<div class="sumrow"><span>${t('sumCombo')}</span><b>×${S.maxCombo}</b></div>`:''}
+    ${mult>1?`<div class="sumrow"><span>${t('sumMult')}</span><b>×${mult.toFixed(2)}</b></div>`:''}
+    <div class="sumrow" style="font-size:18px"><span><b style="color:var(--ink)">${t('total')}</b></span><b id="inkCount">+0 💧</b></div>
     ${charm?revealHTML('rv'):''}
-    ${newDex.length?`<p style="margin:12px 0 0">📖 <b>${newDex.length} new</b> in your Bookdex! (${P.dex.length}/${ALL_TITLES})</p>`:''}
-    ${P.streak>=2?`<p style="margin:6px 0 0">🔥 Perfect streak: <b>${P.streak}</b>. Don't break it!</p>`:(!perfect&&P.best>=2?`<p style="margin:6px 0 0;color:var(--muted)">Streak reset. Best: ${P.best} 🔥</p>`:'')}
-    <div style="display:flex;gap:8px;margin-top:16px"><button class="btn sec" id="mShop">🛍️ Shop</button><button class="btn" id="mNext">☀️ Open Day ${P.day}</button></div>`,false);
+    ${newDex.length?`<p style="margin:12px 0 0">${t('newDex',newDex.length,P.dex.length,ALL_TITLES)}</p>`:''}
+    ${P.streak>=2?`<p style="margin:6px 0 0">${t('streakLine',P.streak)}</p>`:(!perfect&&P.best>=2?`<p style="margin:6px 0 0;color:var(--muted)">${t('streakReset',P.best)}</p>`:'')}
+    <div style="display:flex;gap:8px;margin-top:16px"><button class="btn sec" id="mShop">${t('shopBtn')}</button><button class="btn" id="mNext">${t('openDay',P.day)}</button></div>`,false);
   for(let i=0;i<stars;i++)setTimeout(()=>SFX.star(i),180+i*180);
   const ic=$('#inkCount');let k=0;const steps=20;const iv=setInterval(()=>{k++;if(!document.body.contains(ic)){clearInterval(iv);return}ic.textContent=`+${Math.round(total*k/steps)} 💧`;SFX.tick();if(k>=steps){clearInterval(iv);SFX.coin();bumpInk();renderHud()}},40);
   if(charm)playReveal('rv',charm);
@@ -1270,15 +1410,16 @@ function startDaily(num){
   const today=dailyNum();num=num||today;
   dailyPuzzle(num);S.startedOn=today;
   closeModal();$('#title').classList.add('hidden');MUS.party=false;render();unlockAudio();
-  if(D.res[num]){S.replay=true;toast(`☀️ You already solved Bookle #${num}. This is a practice replay!`,3500)}
-  else if(num<today)toast(`📅 Bookle #${num} from ${dayLabel(num)}. Late solves get a ✓ but don't touch your streak.`,4000)
+  if(D.res[num]){S.replay=true;toast(t('replay',num),3500)}
+  else if(num<today)toast(t('late',num,dayLabel(num)),4000)
   if(!P.help){P.help=true;saveP();setTimeout(showHelp,300)}
 }
 function rankFor(moves,n,hints){
-  if(hints===0&&moves<=n)return '🏆 Mind-Reader';
-  if(hints===0&&moves<=n+5)return '🎩 Head Librarian';
-  if(moves<=n+14&&hints<=1)return '📖 Bookworm';
-  return '🐛 Enthusiastic Intern';
+  const R=LA(RANKS,'ranks');
+  if(hints===0&&moves<=n)return R[0];
+  if(hints===0&&moves<=n+5)return R[1];
+  if(moves<=n+14&&hints<=1)return R[2];
+  return R[3];
 }
 function finishDaily(){
   const num=S.num;let charm=null;
@@ -1295,32 +1436,30 @@ function finishDaily(){
 }
 function shareText(num){
   const r=D.res[num];if(!r)return '';
-  return `Bookle #${num} 📚\n${'💖'.repeat(r.n)}\n${r.n}/${r.n} happy · ${r.m} moves · ${r.h} hint${r.h===1?'':'s'}\n${rankFor(r.m,r.n,r.h)}`;
+  return t('share',num,r.n,r.m,r.h,rankFor(r.m,r.n,r.h));
 }
 function showDailyResult(charm){
   const num=S.num,r=D.res[num];if(!r)return;
   const st=shareText(num);
   openModal(`<h2>☀️ Daily Bookle #${num}</h2>
-    <p style="text-align:center;margin:0 0 6px">${pick(['Every single book is happy. You are a menace to grumpiness.','The books have formed a fan club. You are the president.','Shelved to perfection. The cat is impressed (it will never say so).'])}</p>
+    <p style="text-align:center;margin:0 0 6px">${pickT('dailyLines')}</p>
     <div class="share">${esc(st)}</div>
     ${charm?revealHTML('rv'):''}
-    <div class="sumrow"><span>🔥 Daily streak</span><b>${D.streak}${r.late?' <small style="color:var(--muted);font-weight:400">(late solve, unchanged)</small>':''}</b></div>
-    <div class="sumrow"><span>🏅 Best streak</span><b>${D.best}</b></div>
-    <div class="sumrow"><span>📅 Played</span><b>${D.played}</b></div>
+    <div class="sumrow"><span>${t('dStreak')}</span><b>${D.streak}${r.late?` <small style="color:var(--muted);font-weight:400">${t('lateNote')}</small>`:''}</b></div>
+    <div class="sumrow"><span>${t('bestStreak')}</span><b>${D.best}</b></div>
+    <div class="sumrow"><span>${t('played')}</span><b>${D.played}</b></div>
     <p style="text-align:center;color:var(--muted);font-size:14px" id="cd"></p>
-    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" id="mCal" aria-label="Calendar">📅</button><button class="btn sec" id="mLib">🏛️ Library</button><button class="btn" id="mShare">📤 Copy result</button></div>`);
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" id="mCal" aria-label="${t('calLabel')}">📅</button><button class="btn sec" id="mLib">${t('libBtn')}</button><button class="btn" id="mShare">${t('copyBtn')}</button></div>`);
   if(charm)playReveal('rv',charm);
-  const cd=$('#cd');const tick=()=>{if(!document.body.contains(cd))return;const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n;const h=Math.floor(t/36e5),m=Math.floor(t/6e4)%60,s=Math.floor(t/1e3)%60;cd.textContent=`Next Bookle in ${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;setTimeout(tick,1000)};tick();
+  const cd=$('#cd');const tick=()=>{if(!document.body.contains(cd))return;const n=new Date(),ms=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n;const h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;cd.textContent=t('nextIn',h,String(m).padStart(2,'0'),String(s).padStart(2,'0'));setTimeout(tick,1000)};tick();
   $('#mShare').onclick=()=>copy(st);
   $('#mLib').onclick=()=>{closeModal();startLib()};
   $('#mCal').onclick=()=>openCalendar(num);
 }
 
 /* ---------- calendar ---------- */
-const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const numDate=n=>new Date(EPOCH+(n-1)*864e5);                      // UTC date of Daily #n
 const dateNum=(y,m,d)=>Math.floor((Date.UTC(y,m,d)-EPOCH)/864e5)+1;
-const dayLabel=n=>{const d=numDate(n);return `${MONTHS[d.getUTCMonth()].slice(0,3)} ${d.getUTCDate()}`};
 let calYM=null;
 function openCalendar(focus){
   const t=numDate(focus||dailyNum());
@@ -1329,33 +1468,33 @@ function openCalendar(focus){
 function renderCalendar(){
   const today=dailyNum(),[y,m]=calYM,e=numDate(1),tn=numDate(today);
   const first=new Date(Date.UTC(y,m,1)),days=new Date(Date.UTC(y,m+1,0)).getUTCDate(),lead=(first.getUTCDay()+6)%7;
-  let cells=['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>`<div class="dh">${d}</div>`).join('');
+  let cells=LA(WDAYS_EN,'wdays').map(d=>`<div class="dh">${d}</div>`).join('');
   for(let i=0;i<lead;i++)cells+='<div class="day void"></div>';
   for(let d=1;d<=days;d++){
     const n=dateNum(y,m,d),r=D.res[n];
     if(n<1){cells+=`<button class="day" disabled>${d}</button>`;continue}
     const cls=['day',r?'solved':'',r&&r.late?'late':'',n===today?'today':''].join(' ');
     const em=n>today?'🔒':r?rankFor(r.m,r.n,r.h).split(' ')[0]:n===today?'☀️':'📦';
-    cells+=`<button class="${cls}" data-n="${n}" ${n>today?'disabled':''} title="Bookle #${n}${r?` · ${r.m} moves · ${r.h} hints`:''}"><span class="e">${em}</span>${d}</button>`;
+    cells+=`<button class="${cls}" data-n="${n}" ${n>today?'disabled':''} title="${t('calCell',n,r)}"><span class="e">${em}</span>${d}</button>`;
   }
   const solved=Object.keys(D.res).filter(k=>+k>=1&&+k<=today).length;
-  openModal(`<h2>📅 Bookle Calendar</h2>
-    <div class="calnav"><button class="ib" id="calPrev" aria-label="Previous month" ${y===e.getUTCFullYear()&&m===e.getUTCMonth()?'disabled':''}>‹</button>
-      <b>${MONTHS[m]} ${y}</b>
-      <button class="ib" id="calNext" aria-label="Next month" ${y===tn.getUTCFullYear()&&m===tn.getUTCMonth()?'disabled':''}>›</button></div>
+  openModal(`<h2>${t('calTitle')}</h2>
+    <div class="calnav"><button class="ib" id="calPrev" aria-label="${t('prevM')}" ${y===e.getUTCFullYear()&&m===e.getUTCMonth()?'disabled':''}>‹</button>
+      <b>${months()[m]} ${y}</b>
+      <button class="ib" id="calNext" aria-label="${t('nextM')}" ${y===tn.getUTCFullYear()&&m===tn.getUTCMonth()?'disabled':''}>›</button></div>
     <div class="cal">${cells}</div>
-    <div class="sumrow" style="margin-top:10px"><span>✅ Solved</span><b>${solved} / ${today}</b></div>
-    <div class="sumrow"><span>🔥 Streak · best</span><b>${D.streak} · ${D.best}</b></div>
-    <p class="callegend">📦 open · 🏆 Mind-Reader · 🎩 Head Librarian · 📖 Bookworm · 🐛 Intern<br>Dashed = solved late (doesn't count for the streak). Tap a day to play it.</p>`);
+    <div class="sumrow" style="margin-top:10px"><span>${t('solved')}</span><b>${solved} / ${today}</b></div>
+    <div class="sumrow"><span>${t('streakBest')}</span><b>${D.streak} · ${D.best}</b></div>
+    <p class="callegend">${t('calLegend')}</p>`);
   $('#calPrev').onclick=()=>{calYM=m?[y,m-1]:[y-1,11];renderCalendar()};
   $('#calNext').onclick=()=>{calYM=m<11?[y,m+1]:[y+1,0];renderCalendar()};
   document.querySelectorAll('.cal .day[data-n]').forEach(b=>b.onclick=()=>{unlockAudio();startDaily(+b.dataset.n)});
 }
-function copy(t){
-  const done=()=>toast('📋 Copied! Go make your friends jealous.',2500);
-  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:t}).catch(()=>{});return}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fallback());else fallback();
-  function fallback(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
+function copy(txt){
+  const done=()=>toast(t('copied'),2500);
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text:txt}).catch(()=>{});return}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>fallback());else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}
 }
 
 /* ================= modals ================= */
@@ -1367,28 +1506,22 @@ function openModal(html,closable=true){
 function closeModal(){$('#modal').classList.add('hidden')}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&$('#modal').dataset.closable)closeModal()});
 function showHelp(){
-  openModal(`<h2>How to Bookle</h2>
-  <p>📦 Books return on the cart. Each one has a <b>wish</b> (or two, or three). Tap a book to read it.</p>
-  <p>🖐️ <b>Drag</b> books onto the shelves, or tap a book and then an empty slot. Drop one on another to <b>swap</b>.</p>
-  <p>🧩 The shelves have <b>exactly</b> enough room, so every book matters. Moving one book can upset its neighbors!</p>
-  <p>👀 "Next to" means directly <b>left or right</b>. 👇/👆 books care about the slot right below/above them.</p>
-  <p>💖 = happy, 💢 = grumpy. Leave grumpy books too long and they get… dramatic.</p>
-  <p>☀️ <b>Daily Bookle</b>: one puzzle a day, same for everyone.<br>🏛️ <b>My Library</b>: endless days, ink, upgrades, a cat. Collect ${ALL_TITLES} books, ${CHARMS.length} charms and ${STICKERS.length} stickers in your 🎒.</p>
-  <button class="btn" style="width:100%;margin-top:6px" id="mOk">Let's shelve! 📚</button>`);
+  openModal(t('help',ALL_TITLES,CHARMS.length,STICKERS.length)+`
+  <button class="btn" style="width:100%;margin-top:6px" id="mOk">${t('helpOk')}</button>`);
   $('#mOk').onclick=closeModal;
 }
 function openShop(fromSummary){
   const items=SHOP.map(it=>{
     const own=owns(it.id);
-    return `<div class="shopitem ${own?'owned':''}"><div class="em">${it.emoji}</div><div class="tx"><b>${it.name}</b>${it.desc}</div>
-      ${own?'<span class="tag">Owned ✓</span>':`<button class="btn" data-buy="${it.id}" ${P.ink<it.cost?'disabled':''}>${it.cost} 💧</button>`}</div>`}).join('');
-  openModal(`<h2>🛍️ Cozy Shop</h2><p style="text-align:center;margin:0 0 12px">You have <b style="color:var(--accent)">${P.ink} 💧</b> ink. New decor arrives tomorrow.</p>${items}
-    ${fromSummary?`<button class="btn" style="width:100%;margin-top:6px" id="mNext2">☀️ Open Day ${P.day}</button>`:''}`,!fromSummary);
+    return `<div class="shopitem ${own?'owned':''}"><div class="em">${it.emoji}</div><div class="tx"><b>${shopName(it)}</b>${shopDesc(it)}</div>
+      ${own?`<span class="tag">${t('owned')}</span>`:`<button class="btn" data-buy="${it.id}" ${P.ink<it.cost?'disabled':''}>${it.cost} 💧</button>`}</div>`}).join('');
+  openModal(`<h2>${t('shopHead')}</h2><p style="text-align:center;margin:0 0 12px">${t('shopHave',P.ink)}</p>${items}
+    ${fromSummary?`<button class="btn" style="width:100%;margin-top:6px" id="mNext2">${t('openDay',P.day)}</button>`:''}`,!fromSummary);
   document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{
     const it=SHOP.find(x=>x.id===b.dataset.buy);if(P.ink<it.cost)return;
     P.ink-=it.cost;P.owned.push(it.id);saveP();SFX.coin();SFX.sparkle();bumpInk();renderHud();
     const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top,[it.emoji,'✨','💖'],10);
-    toast(`${it.emoji} <b>${it.name}</b> ${pick(['delivered! The books are gossiping about it.','acquired! Very cozy.','is here! Everyone pretends not to be excited.'])}`);
+    toast(`${it.emoji} <b>${shopName(it)}</b> ${pickT('delivered')}`);
     if(SHOP.filter(s=>owns(s.id)).length>=5)sticker('shop5');
     setTimeout(()=>openShop(fromSummary),250);
   });
@@ -1399,21 +1532,21 @@ function openDex(tab){
   const has=new Set(P.dex),gold=new Set(P.gold);
   let body='';
   if(tab==='books'){
-    body=`<p style="text-align:center;margin:0">${P.dex.length} / ${ALL_TITLES} books · 🌟 ${P.gold.length} golden</p>`+GENRE_ORDER.map(g=>{const gg=G(g);const n=gg.titles.filter(t=>has.has(t)).length;
-      return `<div class="dexg"><span>${gg.emoji} ${gg.name}</span><span style="color:var(--muted)">${n}/${gg.titles.length}${n===gg.titles.length?' 🏆':''}</span></div>
-      <div class="dexl">${gg.titles.map(t=>has.has(t)?`<div class="${gold.has(t)?'gold':''}" style="background:${gg.color}40">${gold.has(t)?'🌟 ':''}${esc(t)}</div>`:'<div class="unk">???</div>').join('')}</div>`}).join('');
+    body=`<p style="text-align:center;margin:0">${t('dexBooks',P.dex.length,ALL_TITLES,P.gold.length)}</p>`+GENRE_ORDER.map(g=>{const gg=G(g);const n=gg.titles.filter(t=>has.has(t)).length;
+      return `<div class="dexg"><span>${gg.emoji} ${gName(g)}</span><span style="color:var(--muted)">${n}/${gg.titles.length}${n===gg.titles.length?' 🏆':''}</span></div>
+      <div class="dexl">${gg.titles.map(t=>has.has(t)?`<div class="${gold.has(t)?'gold':''}" style="background:${gg.color}40">${gold.has(t)?'🌟 ':''}${esc(tTitle(t))}</div>`:'<div class="unk">???</div>').join('')}</div>`}).join('');
   } else if(tab==='charms'){
     const n=Object.keys(P.charms).length;
-    body=`<p style="text-align:center;margin:0 0 10px">${n} / ${CHARMS.length} bookmark charms<br><span style="font-size:13px;color:var(--muted)">Drop from perfect Library days and solved Dailies.</span></p><div class="grid4">`+
-      CHARMS.map(([id,e,name,rar])=>{const c=P.charms[id];return `<div class="coll ${rar} ${c?'':'unk'}">${c>1?`<span class="n">×${c}</span>`:''}<span class="e">${e}</span>${c?esc(name):'???'}</div>`}).join('')+'</div>';
+    body=`<p style="text-align:center;margin:0 0 10px">${t('charmsHead',n,CHARMS.length)}<br><span style="font-size:13px;color:var(--muted)">${t('charmsSub')}</span></p><div class="grid4">`+
+      CHARMS.map(ch=>{const [id,e,,rar]=ch,c=P.charms[id];return `<div class="coll ${rar} ${c?'':'unk'}">${c>1?`<span class="n">×${c}</span>`:''}<span class="e">${e}</span>${c?esc(charmName(ch)):'???'}</div>`}).join('')+'</div>';
   } else {
     const n=P.stickers.length;
-    body=`<p style="text-align:center;margin:0 0 10px">${n} / ${STICKERS.length} stickers</p><div class="grid4">`+
-      STICKERS.map(([id,e,name,desc])=>{const g=P.stickers.includes(id);return `<div class="coll ${g?'':'unk'}" title="${esc(desc)}"><span class="e">${e}</span><b>${esc(name)}</b><br><span style="color:var(--muted)">${esc(desc)}</span></div>`}).join('')+'</div>';
+    body=`<p style="text-align:center;margin:0 0 10px">${t('stickersHead',n,STICKERS.length)}</p><div class="grid4">`+
+      STICKERS.map(st=>{const [id,e]=st,g=P.stickers.includes(id),name=stName(st),desc=stDesc(st);return `<div class="coll ${g?'':'unk'}" title="${esc(desc)}"><span class="e">${e}</span><b>${esc(name)}</b><br><span style="color:var(--muted)">${esc(desc)}</span></div>`}).join('')+'</div>';
   }
-  openModal(`<h2>🎒 Collection</h2>
-    <div class="tabs"><button data-t="books" class="${tab==='books'?'on':''}">📖 Books</button><button data-t="charms" class="${tab==='charms'?'on':''}">🎀 Charms</button><button data-t="stickers" class="${tab==='stickers'?'on':''}">🏷️ Stickers</button></div>
-    <p style="text-align:center;color:var(--muted);font-size:12px;margin:0 0 8px">Library day ${P.day} · ${P.perfects} perfect days · best streak ${P.best}🔥</p>${body}`);
+  openModal(`<h2>${t('collTitle')}</h2>
+    <div class="tabs"><button data-t="books" class="${tab==='books'?'on':''}">${t('tabBooks')}</button><button data-t="charms" class="${tab==='charms'?'on':''}">${t('tabCharms')}</button><button data-t="stickers" class="${tab==='stickers'?'on':''}">${t('tabStickers')}</button></div>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin:0 0 8px">${t('dexStats',P.day,P.perfects,P.best)}</p>${body}`);
   document.querySelectorAll('.tabs [data-t]').forEach(b=>b.onclick=()=>{SFX.pick();openDex(b.dataset.t)});
 }
 $('#helpBtn').onclick=showHelp;
@@ -1427,11 +1560,11 @@ $('#homeBtn').onclick=showTitle;
 function showTitle(){
   closeModal();MUS.party=false;
   const num=dailyNum();
-  $('#dailySub').textContent=D.res[num]?`#${num} solved ✓ · streak ${D.streak}🔥 · tap to replay`:`#${num} · One puzzle a day. Same for everyone.`;
+  $('#dailySub').textContent=D.res[num]?t('dailySolved',num,D.streak):t('dailyOpen',num);
   const todo=num-Object.keys(D.res).filter(k=>+k>=1&&+k<=num).length;
-  $('#calSub').textContent=todo?`${todo} Bookle${todo===1?'':'s'} waiting for you`:'Every Bookle solved ✓';
-  $('#libSub').textContent=P.day>1?`Day ${P.day} · ${P.ink} 💧 · ${P.dex.length}/${ALL_TITLES} books · ${Object.keys(P.charms).length}/${CHARMS.length} charms`:'Endless days, ink, cozy upgrades, a cat.';
-  $('#tfoot').textContent=pick(['Made with love, glue and a suspicious amount of tea.','No books were harmed. One was mildly offended.','Shh! This is a library. (Dancing is fine.)']);
+  $('#calSub').textContent=todo?t('calTodo',todo):t('calAll');
+  $('#libSub').textContent=P.day>1?t('libSub',P.day,P.ink,P.dex.length,ALL_TITLES,Object.keys(P.charms).length,CHARMS.length):t('libNew');
+  $('#tfoot').textContent=pickT('footers');
   const tb=$('#tbooks');tb.innerHTML='';
   ['romance','comics','poetry','cookbook','scifi','fairy'].forEach((g,i)=>{
     const el=document.createElement('div');el.className='book happy'+(i===3&&Math.random()<.5?' legend':'');el.style.setProperty('--c',G(g).color);el.style.height=(70+(i*7)%25)+'px';
@@ -1442,6 +1575,25 @@ function showTitle(){
   });
   $('#title').classList.remove('hidden');
 }
+/* ================= language ================= */
+function setLabel(sel,txt){const el=$(sel);if(!el)return;const sm=el.querySelector('small');el.firstChild.nodeType===3?el.firstChild.nodeValue=txt+' ':el.insertBefore(document.createTextNode(txt+' '),el.firstChild);if(sm)el.appendChild(sm)}
+function applyStatic(){
+  document.documentElement.lang=LANG;
+  [['#inkLbl','inkTitle'],['#dexBtn','dexTitle'],['#shopBtn','shopTitle'],['#musBtn','musTitle'],['#sndBtn','sndTitle'],['#helpBtn','helpTitle'],['#langBtn','langTitle']].forEach(([s,k])=>{$(s).title=t(k)});
+  $('#homeBtn').setAttribute('aria-label',t('homeLabel'));$('#filters').setAttribute('aria-label',t('filtersLabel'));
+  $('#langBtn').textContent=LANG.toUpperCase();
+  document.querySelectorAll('.tlang [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
+  $('.tsub').textContent=t('tsub');
+  setLabel('#playDaily',t('playDaily'));setLabel('#playLib',t('playLib'));setLabel('#playCal',t('playCal'));
+}
+function setLang(l){
+  if(l===LANG||(l==='de'&&!DE))return;
+  LANG=l;P.lang=l;saveP();applyStatic();SFX.tick();
+  if(!$('#title').classList.contains('hidden'))showTitle();
+  else{closeModal();if(S)render()}
+}
+$('#langBtn').onclick=()=>setLang(LANG==='de'?'en':'de');
+document.querySelectorAll('.tlang [data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 $('#playDaily').onclick=()=>{unlockAudio();startDaily()};
 $('#playLib').onclick=()=>{unlockAudio();startLib()};
 $('#playCal').onclick=()=>{unlockAudio();openCalendar()};
@@ -1457,6 +1609,7 @@ if(EXP){
   $('#bookle-export').textContent=JSON.stringify(out);S=null;
   return;
 }
+applyStatic();
 generate(libCfg(),Math.random);render();showTitle();
 })();
 </script>
