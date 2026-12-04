@@ -204,7 +204,7 @@ ui:{
   dStreak:'🔥 Daily-Serie',lateNote:'(nachgeholt, unverändert)',bestStreak:'🏅 Beste Serie',played:'📅 Gespielt',
   nextIn:(h,m,s)=>`Nächstes Bookle in ${h} Std. ${m} Min. ${s} Sek.`,calLabel:'Kalender',libBtn:'🏛️ Bibliothek',copyBtn:'📤 Ergebnis kopieren',
   calTitle:'📅 Bookle-Kalender',prevM:'Vorheriger Monat',nextM:'Nächster Monat',solved:'✅ Gelöst',streakBest:'🔥 Serie · Bestwert',
-  calLegend:'📦 offen · 🏆 Gedankenleser · 🎩 Chefbibliothekar · 📖 Bücherwurm · 🐛 Praktikant<br>Gestrichelt = nachgeholt (zählt nicht für die Serie). Tippe auf einen Tag, um ihn zu spielen.',
+  calLegend:'Punkte = gelöste Stufen (🌱 🌿 🌳) · 🌟 alle drei · 📦 offen<br>Gestrichelt = nachgeholt (zählt nicht für die Serie). Tippe auf einen Tag, um ihn zu spielen.',
   calCell:(n,r)=>`Bookle #${n}`+(r?` · ${r.m} Züge · ${r.h} Tipps`:''),
   dayLabel:(d,mi,months)=>`${d}. ${months[mi]}`,
   copied:'📋 Kopiert! Jetzt deine Freunde neidisch machen.',
@@ -214,15 +214,16 @@ ui:{
   <p>🧩 Die Regale haben <b>genau</b> genug Platz, jedes Buch zählt. Ein verschobenes Buch kann seine Nachbarn verärgern!</p>
   <p>👀 „Neben“ heißt direkt <b>links oder rechts</b>. 👇/👆-Bücher interessiert der Platz direkt darunter/darüber.</p>
   <p>💖 = glücklich, 💢 = mürrisch. Lässt du mürrische Bücher zu lange stehen, werden sie… dramatisch.</p>
-  <p>☀️ <b>Daily Bookle</b>: ein Rätsel pro Tag, für alle gleich.<br>🏛️ <b>Meine Bibliothek</b>: endlose Tage, Tinte, Upgrades, eine Katze. Sammle ${all} Bücher, ${c} Anhänger und ${s} Sticker in deinem 🎒.</p>`,
+  <p>☀️ <b>Daily Bookle</b>: drei Rätsel pro Tag (🌱 Einfach, 🌿 Mittel, 🌳 Schwierig), für alle gleich.<br>🏛️ <b>Meine Bibliothek</b>: endlose Tage, Tinte, Upgrades, eine Katze. Sammle ${all} Bücher, ${c} Anhänger und ${s} Sticker in deinem 🎒.</p>`,
   helpOk:'Los geht’s! 📚',
   shopHead:'🛍️ Gemütlicher Shop',shopHave:i=>`Du hast <b style="color:var(--accent)">${i} 💧</b> Tinte. Neue Deko kommt morgen.`,owned:'Gekauft ✓',
   delivered:['ist da! Die Bücher tratschen schon darüber.','gekauft! Sehr gemütlich.','ist angekommen! Alle tun so, als wären sie nicht aufgeregt.'],
   collTitle:'🎒 Sammlung',tabBooks:'📖 Bücher',tabCharms:'🎀 Anhänger',tabStickers:'🏷️ Sticker',
   dexBooks:(n,a,g)=>`${n} / ${a} Bücher · 🌟 ${g} golden`,charmsHead:(n,a)=>`${n} / ${a} Lesezeichen-Anhänger`,charmsSub:'Gibt es an perfekten Bibliothekstagen und für gelöste Dailys.',
   stickersHead:(n,a)=>`${n} / ${a} Sticker`,dexStats:(d,p,b)=>`Bibliothekstag ${d} · ${p} perfekte Tage · beste Serie ${b}🔥`,
-  dailySolved:(n,s)=>`#${n} gelöst ✓ · Serie ${s}🔥 · antippen zum Wiederholen`,dailyOpen:n=>`#${n} · Ein Rätsel pro Tag. Für alle gleich.`,
-  calTodo:n=>`${n} ${n===1?'Bookle wartet':'Bookles warten'} auf dich`,calAll:'Alle Bookles gelöst ✓',
+  dailySolved:(n,k,s)=>`#${n} · ${k}/3 gelöst ✓ · Serie ${s}🔥`,dailyOpen:n=>`#${n} · Drei Rätsel pro Tag. Für alle gleich.`,
+  lv_easy:'Einfach',lv_medium:'Mittel',lv_hard:'Schwierig',lvBooks:n=>`${n} Bücher`,pickLevel:'Wähle eine Stufe. Nachgeholte Rätsel bekommen ein ✓, ändern aber nie deine Serie.',
+  calTodo:n=>`${n} ${n===1?'Rätsel wartet':'Rätsel warten'} auf dich`,calAll:'Alle Bookles gelöst ✓',
   libSub:(d,i,dx,a,c,ca)=>`Tag ${d} · ${i} 💧 · ${dx}/${a} Bücher · ${c}/${ca} Anhänger`,libNew:'Endlose Tage, Tinte, gemütliche Upgrades, eine Katze.',
   footers:['Gemacht mit Liebe, Kleber und verdächtig viel Tee.','Kein Buch wurde verletzt. Eins war leicht beleidigt.','Pssst! Das ist eine Bibliothek. (Tanzen ist erlaubt.)']
 }

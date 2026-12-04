@@ -20,7 +20,7 @@ English and German. The game picks German when the browser is set to German; the
 
 ## Modes
 
-- **Daily Bookle**: one seeded puzzle per day (3×5 shelf, 12 books), the same for everyone. Fewer moves earn a better title, and you can share your result.
+- **Daily Bookle**: three seeded puzzles per day, the same for everyone: 🌱 Easy (2×4 shelf, 6 books, one wish each), 🌿 Medium (3×4, 10 books) and 🌳 Hard (3×5, 12 books, the original Daily). Fewer moves earn a better title, and you can share each result. The streak counts days: one on-time solve of any level keeps it going.
 - **📅 Calendar**: every Daily so far, with a ✓ and your title on each solved day. Past days can be played late; they get a ✓ but never change your streak.
 - **My Library**: endless days. The shelves grow from 2×3 to 4×6, books get pickier (two wishes, then Legendary books with a glowing gold seal), and you earn 💧 ink for upgrades: snack jar, lamp, fern, fairy lights, a library cat, a rug, a disco ball and a golden bookmark.
 
@@ -38,9 +38,9 @@ Grumpy books don't stay quiet: they complain, argue with neighbors, sneeze at th
 
 ## Daily puzzles are frozen
 
-Dailies are generated once and stored in `dailies.js` (one line per day, currently #1 to #500, until March 2028). The game loads them from there, so later changes to the generator, titles or lines never change a puzzle someone already played. The file is append-only:
+Dailies are generated once and stored in `dailies.js` (Hard), `dailies-medium.js` and `dailies-easy.js` (one line per day, currently #1 to #500, until March 2028). The game loads them from there, so later changes to the generator, titles or lines never change a puzzle someone already played. The file is append-only:
 
 ```bash
-python tools/dailies.py extend --to 600   # add days #501-#600
+python tools/dailies.py extend --to 600   # add days #501-#600 for all three levels
 python tools/dailies.py check             # fail if any committed day changed
 ```

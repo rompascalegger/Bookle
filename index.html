@@ -250,6 +250,21 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .tbooks .book{flex:0 0 40px;cursor:pointer;animation:dance .909s infinite}
 .tbtn{display:block;width:100%;margin:10px 0;text-align:left;padding:14px 16px}
 .tbtn small{display:block;font-weight:400;font-size:13px;opacity:.85}
+/* daily card with three levels */
+.dcard{background:var(--accent);color:#fff;border-radius:14px;padding:12px;margin:10px 0;text-align:left;box-shadow:0 4px 0 rgba(60,30,140,.45)}
+.dch{font-weight:600;font-size:16px;padding:0 4px 8px}
+.dch small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.lvrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lvbtn{border:0;border-radius:11px;background:rgba(255,255,255,.18);color:#fff;font-family:inherit;font-weight:600;font-size:14px;padding:8px 4px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .1s,background .15s;cursor:pointer}
+.lvbtn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
+.lvbtn .le{font-size:20px;line-height:1.1}
+.lvbtn small{font-weight:400;font-size:11px;opacity:.9}
+.lvbtn.done{background:rgba(255,255,255,.93);color:#5b3fd6}
+.lvbtn.cur{outline:2px solid #fff;outline-offset:2px}
+.cal .day .dots{display:flex;gap:2px;height:5px}
+.cal .day .dots i{width:5px;height:5px;border-radius:50%;background:var(--cardLine)}
+.cal .day .dots i.on{background:var(--good)}
 .tfoot{margin-top:14px;font-size:13px;color:var(--muted)}
 .ib.lang{font-size:12px;font-weight:700;letter-spacing:.5px}
 .tlang{position:absolute;top:14px;right:16px;display:flex;border:2px solid var(--cardLine);border-radius:999px;overflow:hidden;background:var(--card)}
@@ -358,7 +373,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
     <h1 class="tlogo">Book<span>le</span></h1>
     <p class="tsub">Every book has a wish. Some are reasonable.</p>
     <div class="tbooks" id="tbooks"></div>
-    <button class="btn tbtn" id="playDaily">☀️ Daily Bookle <small id="dailySub">One puzzle a day. Same for everyone.</small></button>
+    <div class="dcard" id="dailyCard"><div class="dch"><span id="dailyHead">☀️ Daily Bookle</span><small id="dailySub"></small></div><div class="lvrow" id="lvTitle"></div></div>
     <button class="btn tbtn sec" id="playLib" style="width:100%">🏛️ My Library <small id="libSub">Endless days, ink, a cat.</small></button>
     <button class="btn tbtn sec cal-btn" id="playCal" style="width:100%">📅 Calendar <small id="calSub">Every Bookle so far.</small></button>
     <div class="tfoot" id="tfoot"></div>
@@ -372,6 +387,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 
 <script src="i18n-de.js"></script>
 <script src="dailies.js"></script>
+<script src="dailies-easy.js"></script>
+<script src="dailies-medium.js"></script>
 <script>
 (() => {
 "use strict";
@@ -621,7 +638,7 @@ const TX_EN={
   dStreak:'🔥 Daily streak',lateNote:'(late solve, unchanged)',bestStreak:'🏅 Best streak',played:'📅 Played',
   nextIn:(h,m,s)=>`Next Bookle in ${h}h ${m}m ${s}s`,calLabel:'Calendar',libBtn:'🏛️ Library',copyBtn:'📤 Copy result',
   calTitle:'📅 Bookle Calendar',prevM:'Previous month',nextM:'Next month',solved:'✅ Solved',streakBest:'🔥 Streak · best',
-  calLegend:"📦 open · 🏆 Mind-Reader · 🎩 Head Librarian · 📖 Bookworm · 🐛 Intern<br>Dashed = solved late (doesn't count for the streak). Tap a day to play it.",
+  calLegend:"Dots = solved levels (🌱 🌿 🌳) · 🌟 all three · 📦 open<br>Dashed = solved late (doesn't count for the streak). Tap a day to play it.",
   calCell:(n,r)=>`Bookle #${n}`+(r?` · ${r.m} moves · ${r.h} hints`:''),
   dayLabel:(d,mi,months)=>`${months[mi].slice(0,3)} ${d}`,
   copied:'📋 Copied! Go make your friends jealous.',
@@ -631,15 +648,16 @@ const TX_EN={
   <p>🧩 The shelves have <b>exactly</b> enough room, so every book matters. Moving one book can upset its neighbors!</p>
   <p>👀 "Next to" means directly <b>left or right</b>. 👇/👆 books care about the slot right below/above them.</p>
   <p>💖 = happy, 💢 = grumpy. Leave grumpy books too long and they get… dramatic.</p>
-  <p>☀️ <b>Daily Bookle</b>: one puzzle a day, same for everyone.<br>🏛️ <b>My Library</b>: endless days, ink, upgrades, a cat. Collect ${all} books, ${c} charms and ${st} stickers in your 🎒.</p>`,
+  <p>☀️ <b>Daily Bookle</b>: three puzzles a day (🌱 Easy, 🌿 Medium, 🌳 Hard), same for everyone.<br>🏛️ <b>My Library</b>: endless days, ink, upgrades, a cat. Collect ${all} books, ${c} charms and ${st} stickers in your 🎒.</p>`,
   helpOk:"Let's shelve! 📚",
   shopHead:'🛍️ Cozy Shop',shopHave:i=>`You have <b style="color:var(--accent)">${i} 💧</b> ink. New decor arrives tomorrow.`,owned:'Owned ✓',
   delivered:['delivered! The books are gossiping about it.','acquired! Very cozy.','is here! Everyone pretends not to be excited.'],
   collTitle:'🎒 Collection',tabBooks:'📖 Books',tabCharms:'🎀 Charms',tabStickers:'🏷️ Stickers',
   dexBooks:(n,a,g)=>`${n} / ${a} books · 🌟 ${g} golden`,charmsHead:(n,a)=>`${n} / ${a} bookmark charms`,charmsSub:'Drop from perfect Library days and solved Dailies.',
   stickersHead:(n,a)=>`${n} / ${a} stickers`,dexStats:(d,p,b)=>`Library day ${d} · ${p} perfect days · best streak ${b}🔥`,
-  dailySolved:(n,s)=>`#${n} solved ✓ · streak ${s}🔥 · tap to replay`,dailyOpen:n=>`#${n} · One puzzle a day. Same for everyone.`,
-  calTodo:n=>`${n} Bookle${n===1?'':'s'} waiting for you`,calAll:'Every Bookle solved ✓',
+  dailySolved:(n,k,s)=>`#${n} · ${k}/3 solved ✓ · streak ${s}🔥`,dailyOpen:n=>`#${n} · Three puzzles a day. Same for everyone.`,
+  lv_easy:'Easy',lv_medium:'Medium',lv_hard:'Hard',lvBooks:n=>`${n} books`,pickLevel:'Pick a level. Late solves get a ✓ but never change your streak.',
+  calTodo:n=>`${n} puzzle${n===1?'':'s'} waiting for you`,calAll:'Every Bookle solved ✓',
   libSub:(d,i,dx,a,c,ca)=>`Day ${d} · ${i} 💧 · ${dx}/${a} books · ${c}/${ca} charms`,libNew:'Endless days, ink, cozy upgrades, a cat.',
   footers:['Made with love, glue and a suspicious amount of tea.','No books were harmed. One was mildly offended.','Shh! This is a library. (Dancing is fine.)']
 };
@@ -713,7 +731,11 @@ const P = Object.assign({ink:10,day:1,owned:['teacup'],streak:0,best:0,dex:[],go
 if(!P.owned.includes('teacup'))P.owned.push('teacup');
 if(!P.charms||typeof P.charms!=='object')P.charms={};
 if(!P.stats||typeof P.stats!=='object')P.stats={};
-const D = Object.assign({last:0,streak:0,best:0,played:0,res:{}},store.get('daily',{}));
+const D = Object.assign({last:0,streak:0,best:0,played:0,res:{},lv:{}},store.get('daily',{}));
+if(!D.lv||typeof D.lv!=='object')D.lv={};
+const resMap=level=>LV(level).id==='hard'?D.res:(D.lv[level]||(D.lv[level]={}));
+const solvedOn=n=>LEVELS.filter(l=>resMap(l.id)[n]).length;
+const solvedTotal=upTo=>LEVELS.reduce((a,l)=>a+Object.keys(resMap(l.id)).filter(k=>+k>=1&&+k<=upTo).length,0);
 LANG=P.lang||(/^de\b/i.test(navigator.language||'')?'de':'en');
 const saveP=()=>store.set('profile',P), saveD=()=>store.set('daily',D);
 const owns=id=>P.owned.includes(id);
@@ -828,7 +850,6 @@ function blankState(rows,cols,mode,num){
      catDone:false,done:false,wasAll:false,party:false,combo:0,maxCombo:0,rowDone:{},rowAward:{},rowBonus:0,petted:false,lastDrama:-1};
 }
 /* ---------- frozen dailies: puzzles live in dailies.js and are never regenerated ---------- */
-const FROZEN=(typeof window!=='undefined'&&window.BOOKLE_DAILIES)||{};
 // compact copy of a freshly generated puzzle (books on the cart, decor on the shelf)
 function snapshot(){
   return {r:S.rows,c:S.cols,
@@ -846,9 +867,11 @@ function loadPuzzle(p,mode,num){
   });
   S.cart=p.k.slice();
 }
-function dailyPuzzle(num){
-  if(FROZEN[num])loadPuzzle(FROZEN[num],'daily',num);
-  else generate(dailyCfg(num),mulberry32(num*7919+1234567));
+function dailyPuzzle(num,level){
+  const L=LV(level),fz=(typeof window!=='undefined'&&window[L.frozen])||{};
+  if(fz[num])loadPuzzle(fz[num],'daily',num);
+  else generate(dailyCfg(num,L.id),mulberry32(dailySeed(num,L.id)));
+  S.level=L.id;
 }
 
 /* ---------- generator: build a solved full shelf, then derive wishes from it ---------- */
@@ -913,10 +936,21 @@ function libCfg(){
   return {mode:'lib',rows,cols,decor,genres:GENRE_ORDER.slice(0,libGenres(P.day)),
     two:Math.min(.6,Math.max(0,(P.day-2)*.1)),legend:P.day>=4?.08:0,diff:Math.min(1.7,.8+P.day*.08)};
 }
-function dailyCfg(num){
-  const rng=mulberry32(num*31+7);
-  const decor=shuffle(['teacup','snacks','lamp','fern','cat'],rng).slice(0,3);
-  return {mode:'daily',num,rows:3,cols:5,decor,genres:GENRE_ORDER.slice(0,6),two:.45,legend:.08,diff:1.45};
+// three Daily levels per day. Hard is the original Daily (same seeds, same frozen file).
+const LEVELS=[
+  {id:'easy',  em:'🌱',salt:1000003,rows:2,cols:4,nd:2,ng:4,two:0,  legend:0,  diff:.9, frozen:'BOOKLE_DAILIES_EASY'},
+  {id:'medium',em:'🌿',salt:2000003,rows:3,cols:4,nd:2,ng:5,two:.25,legend:.05,diff:1.15,frozen:'BOOKLE_DAILIES_MEDIUM'},
+  {id:'hard',  em:'🌳',salt:0,      rows:3,cols:5,nd:3,ng:6,two:.45,legend:.08,diff:1.45,frozen:'BOOKLE_DAILIES'}
+];
+const LV=id=>LEVELS.find(l=>l.id===id)||LEVELS[2];
+const lvName=id=>t('lv_'+LV(id).id);
+const lvLabel=id=>`${LV(id).em} ${lvName(id)}`;
+const dailySeed=(num,level)=>num*7919+1234567+LV(level).salt;
+function dailyCfg(num,level){
+  const L=LV(level);
+  const rng=mulberry32(num*31+7+L.salt);
+  const decor=shuffle(['teacup','snacks','lamp','fern','cat'],rng).slice(0,L.nd);
+  return {mode:'daily',num,rows:L.rows,cols:L.cols,decor,genres:GENRE_ORDER.slice(0,L.ng),two:L.two,legend:L.legend,diff:L.diff};
 }
 
 /* ================= rendering ================= */
@@ -1013,7 +1047,7 @@ function render(){
 function renderHud(){
   const happy=S.books.filter(b=>b.happy).length,n=S.books.length;
   $('#progFill').style.width=(happy/n*100)+'%';
-  $('#progTxt').textContent=t('prog',S.mode==='daily',S.num,P.day,happy,n,S.moves,S.combo);
+  $('#progTxt').textContent=t('prog',S.mode==='daily',S.mode==='daily'?`${S.num} · ${lvLabel(S.level)}`:S.num,P.day,happy,n,S.moves,S.combo);
   $('#inkLbl').textContent='💧 '+P.ink;
   $('#inkLbl').style.display=S.mode==='daily'?'none':'';
   $('#shopBtn').style.display=S.mode==='daily'?'none':'';
@@ -1406,11 +1440,11 @@ function closeDay(){
 $('#closeBtn').addEventListener('click',()=>{if(S.mode==='lib')closeDay();else if(S.done)showDailyResult()});
 
 /* ---------- daily ---------- */
-function startDaily(num){
-  const today=dailyNum();num=num||today;
-  dailyPuzzle(num);S.startedOn=today;
+function startDaily(num,level){
+  const today=dailyNum();num=num||today;level=LV(level).id;
+  dailyPuzzle(num,level);S.startedOn=today;
   closeModal();$('#title').classList.add('hidden');MUS.party=false;render();unlockAudio();
-  if(D.res[num]){S.replay=true;toast(t('replay',num),3500)}
+  if(resMap(level)[num]){S.replay=true;toast(t('replay',`${num} · ${lvLabel(level)}`),3500)}
   else if(num<today)toast(t('late',num,dayLabel(num)),4000)
   if(!P.help){P.help=true;saveP();setTimeout(showHelp,300)}
 }
@@ -1422,11 +1456,12 @@ function rankFor(moves,n,hints){
   return R[3];
 }
 function finishDaily(){
-  const num=S.num;let charm=null;
-  if(!D.res[num]){
+  const num=S.num,map=resMap(S.level);let charm=null;
+  if(!map[num]){
     const onTime=num===S.startedOn;   // started on its own day (finishing after midnight still counts)
-    D.res[num]=onTime?{m:S.moves,h:S.hints,n:S.books.length}:{m:S.moves,h:S.hints,n:S.books.length,late:1};
-    if(onTime){D.streak=(D.last===num-1)?D.streak+1:1;D.last=num;D.best=Math.max(D.best,D.streak)}
+    map[num]=onTime?{m:S.moves,h:S.hints,n:S.books.length}:{m:S.moves,h:S.hints,n:S.books.length,late:1};
+    // the streak counts days: the first on-time solve of any level keeps it going
+    if(onTime&&D.last!==num){D.streak=(D.last===num-1)?D.streak+1:1;D.last=num;D.best=Math.max(D.best,D.streak)}
     D.played++;saveD();
     S.books.forEach(b=>{if(!P.dex.includes(b.title))P.dex.push(b.title);if(b.legend&&!P.gold.includes(b.title))P.gold.push(b.title)});
     charm=rollCharm();saveP();
@@ -1434,17 +1469,29 @@ function finishDaily(){
   }
   render();showDailyResult(charm);
 }
-function shareText(num){
-  const r=D.res[num];if(!r)return '';
-  return t('share',num,r.n,r.m,r.h,rankFor(r.m,r.n,r.h));
+function shareText(num,level){
+  const r=resMap(level)[num];if(!r)return '';
+  return t('share',`${num} ${lvLabel(level)}`,r.n,r.m,r.h,rankFor(r.m,r.n,r.h));
+}
+// three level buttons for one day (title screen, result card, calendar day)
+function levelButtons(num,cur){
+  return LEVELS.map(l=>{const r=resMap(l.id)[num];
+    return `<button class="lvbtn ${r?'done':''} ${l.id===cur?'cur':''}" data-lv="${l.id}" data-n="${num}"><span class="le">${l.em}</span>${lvName(l.id)}<small>${r?'✓ '+rankFor(r.m,r.n,r.h).split(' ')[0]:t('lvBooks',l.rows*l.cols-l.nd)}</small></button>`}).join('');
+}
+function wireLevels(root){root.querySelectorAll('.lvbtn').forEach(b=>b.onclick=()=>{unlockAudio();startDaily(+b.dataset.n,b.dataset.lv)})}
+function openDayPicker(num){
+  openModal(`<h2>☀️ Bookle #${num}</h2><p style="text-align:center;margin:0 0 4px;color:var(--muted)">${dayLabel(num)}</p>
+    <div class="dcard"><div class="lvrow">${levelButtons(num)}</div></div><p class="callegend">${t('pickLevel')}</p>`);
+  wireLevels($('#modalCard'));
 }
 function showDailyResult(charm){
-  const num=S.num,r=D.res[num];if(!r)return;
-  const st=shareText(num);
-  openModal(`<h2>☀️ Daily Bookle #${num}</h2>
+  const num=S.num,level=S.level,r=resMap(level)[num];if(!r)return;
+  const st=shareText(num,level);
+  openModal(`<h2>☀️ Daily Bookle #${num} · ${lvLabel(level)}</h2>
     <p style="text-align:center;margin:0 0 6px">${pickT('dailyLines')}</p>
     <div class="share">${esc(st)}</div>
     ${charm?revealHTML('rv'):''}
+    <div class="dcard"><div class="lvrow">${levelButtons(num,level)}</div></div>
     <div class="sumrow"><span>${t('dStreak')}</span><b>${D.streak}${r.late?` <small style="color:var(--muted);font-weight:400">${t('lateNote')}</small>`:''}</b></div>
     <div class="sumrow"><span>${t('bestStreak')}</span><b>${D.best}</b></div>
     <div class="sumrow"><span>${t('played')}</span><b>${D.played}</b></div>
@@ -1455,6 +1502,7 @@ function showDailyResult(charm){
   $('#mShare').onclick=()=>copy(st);
   $('#mLib').onclick=()=>{closeModal();startLib()};
   $('#mCal').onclick=()=>openCalendar(num);
+  wireLevels($('#modalCard'));
 }
 
 /* ---------- calendar ---------- */
@@ -1471,24 +1519,26 @@ function renderCalendar(){
   let cells=LA(WDAYS_EN,'wdays').map(d=>`<div class="dh">${d}</div>`).join('');
   for(let i=0;i<lead;i++)cells+='<div class="day void"></div>';
   for(let d=1;d<=days;d++){
-    const n=dateNum(y,m,d),r=D.res[n];
+    const n=dateNum(y,m,d);
     if(n<1){cells+=`<button class="day" disabled>${d}</button>`;continue}
-    const cls=['day',r?'solved':'',r&&r.late?'late':'',n===today?'today':''].join(' ');
-    const em=n>today?'🔒':r?rankFor(r.m,r.n,r.h).split(' ')[0]:n===today?'☀️':'📦';
-    cells+=`<button class="${cls}" data-n="${n}" ${n>today?'disabled':''} title="${t('calCell',n,r)}"><span class="e">${em}</span>${d}</button>`;
+    const rs=LEVELS.map(l=>resMap(l.id)[n]),k=rs.filter(Boolean).length,late=rs.some(r=>r&&r.late);
+    const cls=['day',k?'solved':'',late?'late':'',n===today?'today':''].join(' ');
+    const em=n>today?'🔒':k===3?'🌟':n===today?'☀️':'📦';
+    const tip=`Bookle #${n} · `+LEVELS.map((l,i)=>l.em+(rs[i]?'✓':'–')).join(' ');
+    cells+=`<button class="${cls}" data-n="${n}" ${n>today?'disabled':''} title="${tip}"><span class="e">${em}</span>${d}<span class="dots">${rs.map(r=>`<i class="${r?'on':''}"></i>`).join('')}</span></button>`;
   }
-  const solved=Object.keys(D.res).filter(k=>+k>=1&&+k<=today).length;
+  const solved=solvedTotal(today);
   openModal(`<h2>${t('calTitle')}</h2>
     <div class="calnav"><button class="ib" id="calPrev" aria-label="${t('prevM')}" ${y===e.getUTCFullYear()&&m===e.getUTCMonth()?'disabled':''}>‹</button>
       <b>${months()[m]} ${y}</b>
       <button class="ib" id="calNext" aria-label="${t('nextM')}" ${y===tn.getUTCFullYear()&&m===tn.getUTCMonth()?'disabled':''}>›</button></div>
     <div class="cal">${cells}</div>
-    <div class="sumrow" style="margin-top:10px"><span>${t('solved')}</span><b>${solved} / ${today}</b></div>
+    <div class="sumrow" style="margin-top:10px"><span>${t('solved')}</span><b>${solved} / ${today*3}</b></div>
     <div class="sumrow"><span>${t('streakBest')}</span><b>${D.streak} · ${D.best}</b></div>
     <p class="callegend">${t('calLegend')}</p>`);
   $('#calPrev').onclick=()=>{calYM=m?[y,m-1]:[y-1,11];renderCalendar()};
   $('#calNext').onclick=()=>{calYM=m<11?[y,m+1]:[y+1,0];renderCalendar()};
-  document.querySelectorAll('.cal .day[data-n]').forEach(b=>b.onclick=()=>{unlockAudio();startDaily(+b.dataset.n)});
+  document.querySelectorAll('.cal .day[data-n]').forEach(b=>b.onclick=()=>openDayPicker(+b.dataset.n));
 }
 function copy(txt){
   const done=()=>toast(t('copied'),2500);
@@ -1560,8 +1610,10 @@ $('#homeBtn').onclick=showTitle;
 function showTitle(){
   closeModal();MUS.party=false;
   const num=dailyNum();
-  $('#dailySub').textContent=D.res[num]?t('dailySolved',num,D.streak):t('dailyOpen',num);
-  const todo=num-Object.keys(D.res).filter(k=>+k>=1&&+k<=num).length;
+  const k=solvedOn(num);
+  $('#dailySub').textContent=k?t('dailySolved',num,k,D.streak):t('dailyOpen',num);
+  $('#lvTitle').innerHTML=levelButtons(num);wireLevels($('#lvTitle'));
+  const todo=num*3-solvedTotal(num);
   $('#calSub').textContent=todo?t('calTodo',todo):t('calAll');
   $('#libSub').textContent=P.day>1?t('libSub',P.day,P.ink,P.dex.length,ALL_TITLES,Object.keys(P.charms).length,CHARMS.length):t('libNew');
   $('#tfoot').textContent=pickT('footers');
@@ -1584,7 +1636,7 @@ function applyStatic(){
   $('#langBtn').textContent=LANG.toUpperCase();
   document.querySelectorAll('.tlang [data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   $('.tsub').textContent=t('tsub');
-  setLabel('#playDaily',t('playDaily'));setLabel('#playLib',t('playLib'));setLabel('#playCal',t('playCal'));
+  $('#dailyHead').textContent=t('playDaily');setLabel('#playLib',t('playLib'));setLabel('#playCal',t('playCal'));
 }
 function setLang(l){
   if(l===LANG||(l==='de'&&!DE))return;
@@ -1594,7 +1646,6 @@ function setLang(l){
 }
 $('#langBtn').onclick=()=>setLang(LANG==='de'?'en':'de');
 document.querySelectorAll('.tlang [data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-$('#playDaily').onclick=()=>{unlockAudio();startDaily()};
 $('#playLib').onclick=()=>{unlockAudio();startLib()};
 $('#playCal').onclick=()=>{unlockAudio();openCalendar()};
 setInterval(()=>{tipI++;if(S&&S.sel==null)renderPanel()},9000);
@@ -1604,7 +1655,8 @@ window.addEventListener('resize',()=>{if(S)render()});
 const EXP=/[?&]export=(\d+)-(\d+)/.exec(location.search);
 if(EXP){
   const out={};
-  for(let n=+EXP[1];n<=+EXP[2];n++){generate(dailyCfg(n),mulberry32(n*7919+1234567));out[n]=snapshot()}
+  const lv=LV((/[?&]level=(\w+)/.exec(location.search)||[])[1]).id;
+  for(let n=+EXP[1];n<=+EXP[2];n++){generate(dailyCfg(n,lv),mulberry32(dailySeed(n,lv)));out[n]=snapshot()}
   document.title='export';document.body.innerHTML='<pre id="bookle-export"></pre>';
   $('#bookle-export').textContent=JSON.stringify(out);S=null;
   return;
