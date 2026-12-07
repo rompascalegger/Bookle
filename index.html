@@ -386,9 +386,11 @@ body.hardcore .room{border:7px solid #ffd21a;border-image:repeating-linear-gradi
 @keyframes quake{0%,100%{transform:none}10%{transform:translate(-10px,6px)}30%{transform:translate(9px,-8px)}50%{transform:translate(-7px,5px)}70%{transform:translate(5px,-3px)}90%{transform:translate(-2px,1px)}}
 @media (max-width:400px){#app{padding:8px 12px 24px}.logo{font-size:24px}.logo i{display:none}.ib{width:32px;height:32px;font-size:15px;border-radius:10px}.chip{font-size:12px;padding:3px 7px}.hud{gap:4px}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+#ver{position:fixed;right:8px;bottom:6px;z-index:0;font:600 11px/1 system-ui,sans-serif;letter-spacing:.04em;color:#8a7f95;opacity:.6;pointer-events:none;user-select:none}
 </style>
 </head>
 <body>
+<div id="ver" aria-hidden="true">v1.12</div>
 <div id="app">
   <header>
     <button class="logo" id="homeBtn" aria-label="Home"><i>📚</i>Book<span>le</span></button>
