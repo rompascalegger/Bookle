@@ -254,7 +254,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .dcard{background:var(--accent);color:#fff;border-radius:14px;padding:12px;margin:10px 0;text-align:left;box-shadow:0 4px 0 rgba(60,30,140,.45)}
 .dch{font-weight:600;font-size:16px;padding:0 4px 8px}
 .dch small{display:block;font-weight:400;font-size:13px;opacity:.85}
-.lvrow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lvrow{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:6px}
 .lvbtn{border:0;border-radius:11px;background:rgba(255,255,255,.18);color:#fff;font-family:inherit;font-weight:600;font-size:14px;padding:8px 4px;
   display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .1s,background .15s;cursor:pointer}
 .lvbtn:hover{background:rgba(255,255,255,.3);transform:translateY(-1px)}
@@ -265,6 +265,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .cal .day .dots{display:flex;gap:2px;height:5px}
 .cal .day .dots i{width:5px;height:5px;border-radius:50%;background:var(--cardLine)}
 .cal .day .dots i.on{background:var(--good)}
+.cal .day .dots i.xt{background:#4a1418;box-shadow:inset 0 0 0 1px #e3262f}
+.cal .day .dots i.xt.on{background:#ff2a2a;box-shadow:0 0 4px #ff2a2a}
+.cal .day .nukes{display:flex;gap:1px;font-size:8px;line-height:1;height:8px}
+.cal .day .nukes i{font-style:normal;opacity:.2;filter:grayscale(1)}
+.cal .day .nukes i.on{opacity:1;filter:none;color:#e0a800;text-shadow:0 0 3px #ffd21a}
 .tfoot{margin-top:14px;font-size:13px;color:var(--muted)}
 .ib.lang{font-size:12px;font-weight:700;letter-spacing:.5px}
 .tlang{position:absolute;top:14px;right:16px;display:flex;border:2px solid var(--cardLine);border-radius:999px;overflow:hidden;background:var(--card)}
@@ -329,6 +334,56 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes discoSpin{0%{transform:translateX(-50%) rotate(-8deg)}50%{transform:translateX(-50%) rotate(8deg)}100%{transform:translateX(-50%) rotate(-8deg)}}
 @keyframes giftShake{0%,100%{transform:none}20%{transform:rotate(-14deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-10deg) scale(1.1)}80%{transform:rotate(8deg) scale(1.2)}}
+/* ---------- EXTREME: dark, angry, metal ---------- */
+body.xtreme{--bg:#0a0506;--bg2:#1c0b0d;--wall:#120708;--wallLine:#1b0b0d;--wood:#2b1a17;--woodHi:#3b2420;--woodDk:#100707;--slot:#080404;
+  --ink:#f3e3e3;--muted:#a88686;--card:#1a0e10;--cardLine:#3d1a1e;--accent:#e3262f;--accentHi:#ff5a5a;--good:#ff3b3b;--sun:rgba(255,60,30,.10);--quiet:rgba(0,0,0,.4);--shadow:0 6px 22px rgba(255,0,0,.14)}
+body.xtreme .room{box-shadow:0 0 30px rgba(220,20,30,.3),inset 0 0 60px rgba(0,0,0,.85)}
+body.xtreme .book{filter:saturate(.75) brightness(.82)}
+body.xtreme .book .blush{display:none!important}
+.book .brow{display:none;position:absolute;top:-5px;width:9px;height:2.5px;background:#2b1d2e;border-radius:2px}
+.book .brow.l{left:1px;transform:rotate(28deg)}.book .brow.r{right:1px;transform:rotate(-28deg)}
+body.xtreme .book:not(.happy) .brow{display:block}
+body.xtreme .book.happy .mouth{width:8px;height:2px;border:0;background:#2b1d2e;border-radius:2px;top:11px}
+body.xtreme .book.happy .mouth::after{display:none}
+body.xtreme .slot .book.happy{animation:none}
+body.xtreme .party .slot .book.happy{animation:headbang .45s ease-in-out infinite}
+.rage{position:absolute;left:3px;right:3px;bottom:-8px;height:12px;border-radius:6px;background:#1a0505;border:1.5px solid #ff3b3b;box-shadow:0 0 7px rgba(255,40,40,.55);overflow:hidden;z-index:4;pointer-events:none}
+.slot.calm .rage{border-color:#7fd8ff;box-shadow:0 0 10px rgba(120,210,255,.9)}
+.rage b{position:absolute;inset:0;font-size:9px;line-height:9px;font-weight:700;text-align:center;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+.rage i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf3a,#ff7a1a,#ff1a1a);animation:rage var(--rt) linear forwards}
+.steam{position:absolute;top:-18px;left:50%;font-size:15px;opacity:0;pointer-events:none;z-index:3;animation:steamOn var(--rt) linear forwards,puff .9s ease-out infinite}
+.slot .book.broken{animation:slam .5s ease-in-out infinite!important;animation-delay:0s!important;filter:saturate(1.5) hue-rotate(-15deg) drop-shadow(0 0 6px #ff2020)}
+.lvbtn.xt{background:linear-gradient(#2a0a0c,#0e0304);color:#ff4a4a;box-shadow:inset 0 0 0 2px #e3262f;font-weight:700;letter-spacing:.5px}
+.lvbtn.xt:hover{background:linear-gradient(#3a0c0f,#150405)}
+.lvbtn.xt.done{background:#e3262f;color:#fff}
+.hcbtn{display:block;width:100%;margin-top:8px;border:2px dashed rgba(255,255,255,.6);background:rgba(0,0,0,.18);color:#fff;border-radius:11px;padding:7px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.hcbtn.on{background:repeating-linear-gradient(45deg,#ffd21a 0 10px,#1a1a1a 10px 20px);border:2px solid #ffd21a;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000;animation:pulse 1s infinite}
+body.blackout::after{content:"";position:fixed;inset:0;z-index:790;pointer-events:none;background:radial-gradient(rgba(60,0,0,.5) 10%,#000 75%);animation:blackout 2.8s forwards}
+/* ---------- HARDCORE: radioactive ---------- */
+body.hardcore{background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27150%27 height=%27150%27%3E%3Ctext x=%278%27 y=%2750%27 font-size=%2738%27 opacity=%27.22%27%3E%E2%98%A2%EF%B8%8F%3C/text%3E%3Ctext x=%2782%27 y=%27122%27 font-size=%2734%27 opacity=%27.2%27%3E%E2%9A%A0%EF%B8%8F%3C/text%3E%3C/svg%3E") repeat,radial-gradient(ellipse at top,#2c2808,#0d0c05 70%) fixed;background-color:#0d0c05}
+body.hardcore .room{border:7px solid #ffd21a;border-image:repeating-linear-gradient(45deg,#ffd21a 0 12px,#151515 12px 24px) 7}
+.glory{position:fixed;inset:0;z-index:780;pointer-events:none;overflow:hidden;animation:glory 7.8s ease-out forwards;
+  background:radial-gradient(circle at 50% 30%,rgba(255,225,130,.6),rgba(255,120,0,.28) 35%,rgba(10,0,0,.65) 78%)}
+.glory .rays{position:absolute;left:50%;top:30%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(rgba(255,232,150,.4) 0 6deg,transparent 6deg 18deg);
+  animation:spin 10s linear infinite;-webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%)}
+.glory .crown{position:absolute;left:50%;top:20%;font-size:110px;transform:translate(-50%,-50%);animation:crown 7.8s cubic-bezier(.3,1.5,.5,1) forwards;filter:drop-shadow(0 0 30px #ffd75e)}
+@keyframes glory{0%{opacity:0}6%{opacity:1}86%{opacity:1}100%{opacity:0}}
+@keyframes crown{0%{transform:translate(-50%,-50%) scale(0) rotate(-30deg)}14%{transform:translate(-50%,-50%) scale(1.35) rotate(8deg)}22%,100%{transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.flash{position:fixed;inset:0;z-index:940;pointer-events:none;animation:flash 1.3s ease-out forwards}
+.nuke{position:fixed;z-index:950;pointer-events:none;transform-origin:50% 100%;animation:nuke 1.9s ease-out forwards}
+.nuke .cap{width:190px;height:110px;border-radius:50%;margin:0 auto;background:radial-gradient(circle at 50% 60%,#fff6b0,#ffb02e 35%,#e0461b 62%,#5a2a1a 85%);box-shadow:0 0 70px #ff8a1a}
+.nuke .stem{width:52px;height:120px;margin:-22px auto 0;background:linear-gradient(#ff8a2a,#c2411a 60%,#5a2a1a);border-radius:20px 20px 6px 6px}
+.nuke .base{width:240px;height:44px;margin:-16px auto 0;border-radius:50%;background:radial-gradient(#ffcf6a,#d24a1a 60%,transparent 71%)}
+#app.quake{animation:quake .6s}
+@keyframes rage{to{width:100%}}
+@keyframes steamOn{0%,49%{opacity:0}50%,100%{opacity:1}}
+@keyframes puff{0%{transform:translate(-50%,2px) scale(.7)}100%{transform:translate(-80%,-12px) scale(1.3)}}
+@keyframes slam{0%,100%{transform:rotate(0)}20%{transform:rotate(-17deg) translateX(-4px)}32%{transform:rotate(-20deg) translateX(-6px) scale(1.05,.94)}60%{transform:rotate(17deg) translateX(4px)}72%{transform:rotate(20deg) translateX(6px) scale(1.05,.94)}}
+@keyframes headbang{0%,100%{transform:none}50%{transform:rotate(14deg) translateY(2px)}}
+@keyframes blackout{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+@keyframes flash{0%{opacity:1;background:#fff}30%{opacity:.85;background:#ffe066}100%{opacity:0;background:#ff9a2a}}
+@keyframes nuke{0%{transform:translate(-50%,-100%) scale(.08);opacity:1}30%{transform:translate(-50%,-100%) scale(1.15)}75%{opacity:1}100%{transform:translate(-50%,-112%) scale(1.5);opacity:0}}
+@keyframes quake{0%,100%{transform:none}10%{transform:translate(-10px,6px)}30%{transform:translate(9px,-8px)}50%{transform:translate(-7px,5px)}70%{transform:translate(5px,-3px)}90%{transform:translate(-2px,1px)}}
 @media (max-width:400px){#app{padding:8px 12px 24px}.logo{font-size:24px}.logo i{display:none}.ib{width:32px;height:32px;font-size:15px;border-radius:10px}.chip{font-size:12px;padding:3px 7px}.hud{gap:4px}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
@@ -373,7 +428,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
     <h1 class="tlogo">Book<span>le</span></h1>
     <p class="tsub">Every book has a wish. Some are reasonable.</p>
     <div class="tbooks" id="tbooks"></div>
-    <div class="dcard" id="dailyCard"><div class="dch"><span id="dailyHead">☀️ Daily Bookle</span><small id="dailySub"></small></div><div class="lvrow" id="lvTitle"></div></div>
+    <div class="dcard" id="dailyCard"><div class="dch"><span id="dailyHead">☀️ Daily Bookle</span><small id="dailySub"></small></div><div id="lvTitle"></div></div>
     <button class="btn tbtn sec" id="playLib" style="width:100%">🏛️ My Library <small id="libSub">Endless days, ink, a cat.</small></button>
     <button class="btn tbtn sec cal-btn" id="playCal" style="width:100%">📅 Calendar <small id="calSub">Every Bookle so far.</small></button>
     <div class="tfoot" id="tfoot"></div>
@@ -574,7 +629,13 @@ const STICKERS = [
   ['day10','🎖️','Veteran','Reach Library day 10'],
   ['shop5','🛋️','Interior Designer','Buy 5 shop items'],
   ['nohint','💪','No Help Needed','Perfect Library day (day 3+) with no hints'],
-  ['disco','🪩','Disco Fever','Throw a disco party']
+  ['disco','🪩','Disco Fever','Throw a disco party'],
+  ['extreme','🔥','Metalhead','Unlock EXTREME'],
+  ['meltdown','🤯','Meltdown','Witness an EXTREME nerve breakdown'],
+  ['nuke','☢️','Oops, Nuclear','Blow up a book in Hardcore'],
+  ['hardcore','🛡️','Hardcore','Solve a Daily in Hardcore'],
+  ['blindhc','🙈','Blind Hardcore','Solve a Daily in Hardcore before ever solving it normally'],
+  ['legendhc','👑','Absolute Legend','Solve EXTREME in Hardcore']
 ];
 const ALL_TITLES = GENRE_ORDER.reduce((a,g)=>a+G(g).titles.length,0);
 const COMBO_WORDS=['','','Nice!','Lovely!','Splendid!','Book-tastic!','Shelf-ebrity!','Literary Genius!','UNPUTDOWNABLE!'];
@@ -639,6 +700,7 @@ const TX_EN={
   nextIn:(h,m,s)=>`Next Bookle in ${h}h ${m}m ${s}s`,calLabel:'Calendar',libBtn:'🏛️ Library',copyBtn:'📤 Copy result',
   calTitle:'📅 Bookle Calendar',prevM:'Previous month',nextM:'Next month',solved:'✅ Solved',streakBest:'🔥 Streak · best',
   calLegend:"Dots = solved levels (🌱 🌿 🌳) · 🌟 all three · 📦 open<br>Dashed = solved late (doesn't count for the streak). Tap a day to play it.",
+  calLegendX:'Red dot = 🔥 EXTREME solved',calLegendHC:'☢ under a dot = that level solved in Hardcore',
   calCell:(n,r)=>`Bookle #${n}`+(r?` · ${r.m} moves · ${r.h} hints`:''),
   dayLabel:(d,mi,months)=>`${months[mi].slice(0,3)} ${d}`,
   copied:'📋 Copied! Go make your friends jealous.',
@@ -656,7 +718,21 @@ const TX_EN={
   dexBooks:(n,a,g)=>`${n} / ${a} books · 🌟 ${g} golden`,charmsHead:(n,a)=>`${n} / ${a} bookmark charms`,charmsSub:'Drop from perfect Library days and solved Dailies.',
   stickersHead:(n,a)=>`${n} / ${a} stickers`,dexStats:(d,p,b)=>`Library day ${d} · ${p} perfect days · best streak ${b}🔥`,
   dailySolved:(n,k,s)=>`#${n} · ${k}/3 solved ✓ · streak ${s}🔥`,dailyOpen:n=>`#${n} · Three puzzles a day. Same for everyone.`,
-  lv_easy:'Easy',lv_medium:'Medium',lv_hard:'Hard',lvBooks:n=>`${n} books`,pickLevel:'Pick a level. Late solves get a ✓ but never change your streak.',
+  lv_easy:'Easy',lv_medium:'Medium',lv_hard:'Hard',lv_extreme:'EXTREME',
+  hcOff:'☢️ Hardcore: off · tap to arm',hcOn:'☢️ HARDCORE ARMED · wrong spot = KABOOM',
+  hcStart:'☢️ <b>Hardcore!</b> Put a book in a wrong spot and it goes nuclear. No pressure.',
+  xStart:'🔥 <b>EXTREME.</b> 3 books are not needed. Grumpy books have a 30s timer. Touch or move a book to calm it and restart its timer. When it runs out the book has a nerve breakdown and throws everyone off the shelf.',
+  xBroken:'🤯 That book is having a nerve breakdown. Drag it back to the cart first!',
+  xBreak:ti=>`🤯 <b>${ti}</b> had a nerve breakdown! Everyone back to the cart.`,
+  xOk:['Fine.','Acceptable.','It will do.','…ok.','Meh. Fine.','I have seen worse.','Tolerable.'],
+  xUnlock:'🔥 EXTREME',xUnlockSub:'unlocked',
+  xUnlockToast:'🔥 <b>EXTREME unlocked!</b> A whole shelf of meltdowns. Impressive. The new button waits next to Easy, Medium and Hard.',
+  hcUnlocked:'☢️ <b>Hardcore unlocked!</b> Arm the atomic button before any Daily.',
+  hcBoom:'KABOOM',hcBoomTxt:ti=>`<b>${ti}</b> was in the wrong spot and went nuclear. The shelf is now slightly radioactive.`,hcHome:'🏠 Home',hcRetry:'☢️ Try again',
+  hcDone:'☢️ Hardcore cleared!',hcBlind:'🙈☢️ BLIND HARDCORE! Solved in Hardcore before ever solving it normally.',
+  hcShare:b=>b?'🙈☢️ BLIND HARDCORE':'☢️ HARDCORE',
+  epicBanner:'LEGENDARY!',epicSub:'🔥 EXTREME + ☢️ HARDCORE',epicBanner2:'UNSTOPPABLE',epicSub2:'The books bow before you.',
+  epicLines:['We are not worthy!','ALL HAIL THE LIBRARIAN!','I am… actually happy?!','Is this what joy feels like?','Legend. Absolute legend.'],lvBooks:n=>`${n} books`,pickLevel:'Pick a level. Late solves get a ✓ but never change your streak.',
   calTodo:n=>`${n} puzzle${n===1?'':'s'} waiting for you`,calAll:'Every Bookle solved ✓',
   libSub:(d,i,dx,a,c,ca)=>`Day ${d} · ${i} 💧 · ${dx}/${a} books · ${c}/${ca} charms`,libNew:'Endless days, ink, cozy upgrades, a cat.',
   footers:['Made with love, glue and a suspicious amount of tea.','No books were harmed. One was mildly offended.','Shh! This is a library. (Dancing is fine.)']
@@ -734,6 +810,7 @@ if(!P.stats||typeof P.stats!=='object')P.stats={};
 const D = Object.assign({last:0,streak:0,best:0,played:0,res:{},lv:{}},store.get('daily',{}));
 if(!D.lv||typeof D.lv!=='object')D.lv={};
 const resMap=level=>LV(level).id==='hard'?D.res:(D.lv[level]||(D.lv[level]={}));
+const hcRes=level=>{const h=D.hc||(D.hc={});return h[level]||(h[level]={})};
 const solvedOn=n=>LEVELS.filter(l=>resMap(l.id)[n]).length;
 const solvedTotal=upTo=>LEVELS.reduce((a,l)=>a+Object.keys(resMap(l.id)).filter(k=>+k>=1&&+k<=upTo).length,0);
 LANG=P.lang||(/^de\b/i.test(navigator.language||'')?'de':'en');
@@ -787,6 +864,10 @@ const SFX={
   sparkle(){[1568,2093,2637,3136].forEach((f,i)=>tone(f,i*.05,.18,'sine',.04))},
   gift(){for(let i=0;i<6;i++)noise(i*.12,.06,.12,'bandpass',900);[784,988,1175,1568].forEach((f,i)=>tone(f,.8+i*.07,.3,'triangle',.07))},
   tick(){tone(1500,0,.03,'square',.02)},
+  slam(){tone(95,0,.12,'square',.1,50);noise(0,.09,.3,'lowpass',450)},
+  breakdown(){tone(320,0,.55,'sawtooth',.12,60);noise(0,.7,.4,'lowpass',900);tone(80,.1,.6,'square',.1,40)},
+  nuke(){noise(0,2.6,.9,'lowpass',420);noise(0,.5,.6,'bandpass',2400);tone(60,0,2.2,'sine',.4,24);tone(130,0,.9,'sawtooth',.15,30)},
+  unlock(){if(!P.sound||!ac())return;const t=AC.currentTime;gtr(40,t,1.8,false);bass(40,t,1.6);kick(t);gtr(40,t+1.9,.12,true);kick(t+1.9);gtr(40,t+2.05,.12,true);kick(t+2.05);noise(0,1.4,.25,'highpass',4500)},
   babble(text,g,sad){const n=Math.min(10,Math.max(2,Math.ceil(text.length/8)));const base=G(g).pitch*(sad?.72:1);
     for(let i=0;i<n;i++)tone(base*(.85+Math.random()*.45),i*.075,.055,g==='scifi'?'square':'triangle',g==='scifi'?.025:.06)}
 };
@@ -797,7 +878,159 @@ const mf=n=>440*Math.pow(2,(n-69)/12);
 function genPhrase(){const ph=[];for(let bar=0;bar<4;bar++){const ch=PROG[bar];for(let s=0;s<8;s++){const r=Math.random();ph.push(r<(s%2?.32:.72)?ch[Math.floor(Math.random()*3)]+12+(Math.random()<.25?12:0):null)}}return ph}
 function voice(n,t,dur,type,vol){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(mf(n),t);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(MUSBUS);o.start(t);o.stop(t+dur+.03)}
+/* ---------- EXTREME solved in HARDCORE: brass, timpani, choir, bells and one last power chord ---------- */
+function brass(n,t,dur,vol){const a=AC,f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.Q.value=1.2;
+  f.frequency.setValueAtTime(450,t);f.frequency.exponentialRampToValueAtTime(3400,t+.12);f.frequency.exponentialRampToValueAtTime(1700,t+dur+.2);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol*.85,t+dur*.8);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.3);f.connect(g).connect(SFXBUS);
+  [-9,0,9].forEach(c=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=mf(n);o.detune.value=c;
+    if(dur>.6){const v=a.createOscillator(),vg=a.createGain();v.frequency.value=5.2;vg.gain.value=7;v.connect(vg).connect(o.detune);v.start(t+.25);v.stop(t+dur+.35)}
+    o.connect(f);o.start(t);o.stop(t+dur+.35)})}
+function timp(t,n,vol){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(mf(n)*1.4,t);o.frequency.exponentialRampToValueAtTime(mf(n),t+.06);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+1);o.connect(g).connect(SFXBUS);o.start(t);o.stop(t+1.05);noise(t-a.currentTime,.14,vol*.45,'lowpass',320)}
+function choir(n,t,dur){const a=AC,g=a.createGain(),f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=.6;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.45);g.gain.setValueAtTime(.05,t+dur*.75);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(SFXBUS);f.connect(g);
+  [-12,0,12].forEach(c=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=mf(n);o.detune.value=c;o.connect(f);o.start(t);o.stop(t+dur+.05)})}
+function epicFanfare(){
+  if(!P.sound||!ac())return;const T=AC.currentTime+.05,g=MUSBUS.gain;
+  g.cancelScheduledValues(T);g.setValueAtTime(g.value,T);g.linearRampToValueAtTime(.18,T+.3);g.setValueAtTime(.18,T+6.6);g.linearRampToValueAtTime(.55,T+8);
+  for(let i=0;i<14;i++)timp(T+i*.075,28,.07+i*.035);                       // timpani roll, getting louder
+  const ch=(root,t,d,v)=>[0,7,12,16,19].forEach(iv=>brass(root+iv,t,d,v));   // big major chords
+  timp(T+1.1,28,.8);noise(1.15,2.2,.28,'highpass',4000);
+  ch(48,T+1.1,.45,.045);ch(50,T+1.6,.45,.045);ch(52,T+2.1,1.1,.05);         // C - D - E, the epic cadence
+  [[71,2.1,.17],[76,2.28,.17],[80,2.46,.17],[83,2.64,1]].forEach(([n,d,l])=>brass(n,T+d,l,.07));
+  timp(T+2.1,28,.6);timp(T+2.6,35,.5);
+  ch(45,T+3.3,.42,.045);ch(47,T+3.75,.42,.045);                             // A - B …
+  [[81,3.3,.2],[83,3.52,.2],[85,3.75,.2],[86,3.97,.25]].forEach(([n,d,l])=>brass(n,T+d,l,.07));
+  for(let i=0;i<6;i++)timp(T+3.9+i*.06,28,.2+i*.08);
+  const F=T+4.3;                                                            // … E MAJOR, everything at once
+  ch(40,F,2.5,.05);ch(52,F,2.5,.045);brass(88,F,2.5,.06);brass(83,F+.02,2.5,.05);
+  [52,56,59,64,68,71,76].forEach(n=>choir(n,F,3));
+  gtr(40,F,2.4,false);bass(40,F,2.2);kick(F);timp(F,28,1);noise(F-AC.currentTime,2.6,.35,'highpass',3500);
+  [88,91,95,100,103,107,112].forEach((n,i)=>osc(SFXBUS,mf(n),F-AC.currentTime+.12+i*.08,.7,'sine',.045));
+  [6.9,7.05,7.2].forEach((d,i)=>{gtr(40,T+d,i<2?.12:1.2,i<2);kick(T+d);if(i===2){timp(T+d,28,.9);noise(T+d-AC.currentTime,1.5,.3,'highpass',4000)}});
+}
+/* ---------- EXTREME metal: chugging palm-mutes, power chords, bass, kick on the riff ---------- */
+/* ---- EXTREME synth rig: hall reverb + echo, stereo double-tracked guitars, supersaw lead and strings ---- */
+let FX=null;
+function fx(){if(FX)return FX;const a=AC;
+  // hall reverb from a generated impulse (3.2 s, stereo, darker towards the end)
+  const len=Math.floor(a.sampleRate*3.2),ir=a.createBuffer(2,len,a.sampleRate);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++){const x=i/len;d[i]=(Math.random()*2-1)*Math.pow(1-x,2.6)*(i<a.sampleRate*.02?i/(a.sampleRate*.02):1)}}
+  const rev=a.createConvolver();rev.buffer=ir;const revLP=a.createBiquadFilter();revLP.type='lowpass';revLP.frequency.value=4200;
+  const revOut=a.createGain();revOut.gain.value=.55;rev.connect(revLP).connect(revOut).connect(MUSBUS);
+  // dotted-eighth echo (72 BPM), darkening repeats, also fed into the hall
+  const dl=a.createDelay(2);dl.delayTime.value=60/72*.75;const fb=a.createGain();fb.gain.value=.32;const dlp=a.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=2400;
+  const dOut=a.createGain();dOut.gain.value=.3;dl.connect(dlp).connect(fb).connect(dl);dlp.connect(dOut);dOut.connect(MUSBUS);dOut.connect(rev);
+  FX={rev,dl};return FX}
+const send=(node,rev,dly)=>{const f=fx();if(rev){const g=AC.createGain();g.gain.value=rev;node.connect(g).connect(f.rev)}if(dly){const g=AC.createGain();g.gain.value=dly;node.connect(g).connect(f.dl)}};
+// two amps, one per side, so the rhythm guitar is double-tracked hard left and right
+const AMPS={};
+function amp(pan){pan=pan||0;if(AMPS[pan])return AMPS[pan];const a=AC;
+  const pre=a.createGain();pre.gain.value=2.4;
+  const ws=a.createWaveShaper(),n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=Math.tanh(x*5)*.9}ws.curve=c;ws.oversample='4x';
+  const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=80;
+  const lowmid=a.createBiquadFilter();lowmid.type='peaking';lowmid.frequency.value=220;lowmid.Q.value=.8;lowmid.gain.value=3;   // chunk
+  const mid=a.createBiquadFilter();mid.type='peaking';mid.frequency.value=800;mid.Q.value=.9;mid.gain.value=-5;
+  const cab=a.createBiquadFilter();cab.type='lowpass';cab.frequency.value=3000;cab.Q.value=.6;
+  const out=a.createGain();out.gain.value=.085;const pn=a.createStereoPanner();pn.pan.value=pan;
+  pre.connect(ws).connect(hp).connect(lowmid).connect(mid).connect(cab).connect(out).connect(pn).connect(MUSBUS);send(out,.12,0);
+  return AMPS[pan]=pre}
+function gtr(n,t,dur,mute){const a=AC;
+  [[-.8,-7],[.8,6]].forEach(([pan,cent])=>{const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=mute?480:4500;f.connect(amp(pan));
+    const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(mute?.5:.42,t+.005);
+    g.gain.setValueAtTime(mute?.5:.42,t+dur*.75);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.05);g.connect(f);
+    (mute?[0,7]:[0,7,12]).forEach(iv=>{const o=a.createOscillator();o.type=iv===12?'square':'sawtooth';o.frequency.value=mf(n+iv);o.detune.value=cent;o.connect(g);o.start(t);o.stop(t+dur+.08)})})}
+// bass: clean sub sine + a growling filtered saw on top
+function bass(n,t,dur){const a=AC,g=a.createGain(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(260,t+.25);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.008);g.gain.setValueAtTime(.27,t+dur*.8);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.05);f.connect(g).connect(MUSBUS);
+  const o=a.createOscillator();o.type='sawtooth';o.frequency.value=mf(n-12);o.connect(f);
+  const sub=a.createOscillator(),sg=a.createGain();sub.type='sine';sub.frequency.value=mf(n-12);sg.gain.value=.9;sub.connect(sg).connect(g);
+  [o,sub].forEach(x=>{x.start(t);x.stop(t+dur+.08)})}
+function kick(t){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(45,t+.08);
+  g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.0001,t+.18);o.connect(g).connect(MUSBUS);o.start(t);o.stop(t+.2)}
+function snare(t){const a=AC,b=a.createBufferSource();b.buffer=NOISE;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1500;f.Q.value=.7;
+  const g=a.createGain();g.gain.setValueAtTime(.42,t);g.gain.exponentialRampToValueAtTime(.0001,t+.22);b.connect(f).connect(g).connect(MUSBUS);send(g,.45,0);b.start(t);b.stop(t+.25);
+  const o=a.createOscillator(),og=a.createGain();o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(150,t+.08);
+  og.gain.setValueAtTime(.22,t);og.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(og).connect(MUSBUS);send(og,.3,0);o.start(t);o.stop(t+.14)}
+/* ---- "The Last Shelf": a slow, epic metal song in E minor, 72 BPM, 54 bars = 3 minutes, then it loops ----
+   every section: chords (one per bar), guitar style, drum style, choir on/off and a hand-written lead melody.
+   melody bars are lists of [note, length in 16ths]; note 0 = rest. 64 = E4, 76 = E5, 88 = E6 */
+const CH={Em:{r:40,v:[64,67,71]},C:{r:36,v:[60,64,67]},G:{r:43,v:[62,67,71]},D:{r:38,v:[62,66,69]},Am:{r:45,v:[60,64,69]},B:{r:35,v:[63,66,71]}};
+const SONG=[
+  {gt:'none',dr:'intro',choir:1,soft:1,ch:['Em','C','D','Em','C','B'],
+   mel:[[[76,16]],[[76,8],[79,8]],[[78,16]],[[71,16]],[[72,8],[76,8]],[[75,16]]]},
+  {gt:'hold',dr:'main',ch:['Em','C','G','D','Em','C','D','B'],                                   // main theme
+   mel:[[[71,8],[76,4],[78,4]],[[79,12],[78,2],[76,2]],[[74,8],[71,4],[74,4]],[[69,12],[0,4]],
+        [[71,8],[76,4],[79,4]],[[81,8],[79,4],[76,4]],[[78,8],[81,4],[78,4]],[[75,12],[0,4]]]},
+  {gt:'verse',dr:'verse',ch:['Em','Em','C','C','Am','Am','B','B'],                               // verse: low and dark
+   mel:[[[64,6],[67,2],[71,8]],[[69,4],[67,4],[66,8]],[[64,6],[67,2],[72,8]],[[71,4],[69,4],[67,8]],
+        [[69,6],[72,2],[76,8]],[[74,4],[72,4],[71,8]],[[75,8],[78,8]],[[71,16]]]},
+  {gt:'pre',dr:'pre',ch:['Am','C','D','D'],                                                       // build-up
+   mel:[[[69,4],[72,4],[76,8]],[[79,4],[76,4],[72,8]],[[74,4],[78,4],[81,8]],[[78,4],[81,4],[86,8]]]},
+  {gt:'hold',dr:'chorus',choir:1,ch:['C','G','D','Em','C','G','D','B'],                           // chorus: soaring
+   mel:[[[76,8],[79,8]],[[74,8],[83,8]],[[81,12],[78,4]],[[79,16]],
+        [[76,8],[79,8]],[[83,8],[86,8]],[[84,8],[81,4],[78,4]],[[75,8],[78,4],[83,4]]]},
+  {gt:'break',dr:'break',choir:1,ch:['Em','Em','Em','Em','C','B'],                                // breakdown: crushing
+   mel:[[[0,16]],[[83,16]],[[0,16]],[[84,8],[83,8]],[[0,16]],[[81,8],[79,4],[78,4]]]},
+  {gt:'hold',dr:'solo',ch:['Em','C','G','D','Em','C','D','B'],                                    // guitar solo
+   mel:[[[83,4],[81,2],[79,2],[76,4],[79,4]],[[84,8],[83,2],[81,2],[79,4]],[[83,4],[86,4],[83,4],[79,4]],[[81,8],[78,4],[74,4]],
+        [[76,2],[79,2],[83,2],[88,10]],[[86,4],[84,4],[83,4],[81,4]],[[81,4],[83,4],[84,4],[86,4]],[[87,12],[83,4]]]},
+  {gt:'hold',dr:'chorus',choir:1,ch:['C','G','D','Em'],                                           // last chorus
+   mel:[[[76,8],[79,8]],[[83,8],[86,8]],[[84,4],[83,4],[81,8]],[[83,16]]]},
+  {gt:'outro',dr:'outro',choir:1,ch:['Em','Em'],mel:[[[76,16]],[[0,16]]]}];
+const BARS=[];SONG.forEach(sec=>sec.ch.forEach((c,i)=>BARS.push({sec,c:CH[c],k:i,last:i===sec.ch.length-1,mel:sec.mel[i]})));
+const SONG_BARS=BARS.length;   // 54
+BARS.forEach(b=>{b.notes={};let p=0;b.mel.forEach(([n,l])=>{if(n)b.notes[p]=[n,l];p+=l})});
+// supersaw lead: 5 detuned saws, a filter that opens on each note, glide from the previous note, echo + hall
+let LASTLEAD=0;
+function leadV(n,t,dur,vol){const a=AC;vol=vol||.085;
+  const f=a.createBiquadFilter(),g=a.createGain(),v=a.createOscillator(),vg=a.createGain();
+  f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(700,t);f.frequency.exponentialRampToValueAtTime(3600,t+.08);f.frequency.exponentialRampToValueAtTime(2000,t+Math.min(.6,dur));
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*.55,t+.03);g.gain.setValueAtTime(vol*.5,t+Math.max(.05,dur*.85));g.gain.exponentialRampToValueAtTime(.0001,t+dur+.3);
+  v.frequency.value=5.2;vg.gain.setValueAtTime(0,t);vg.gain.linearRampToValueAtTime(dur>.4?12:0,t+Math.min(.6,dur));v.connect(vg);
+  const from=LASTLEAD&&Math.abs(LASTLEAD-n)<=7?LASTLEAD:n;LASTLEAD=n;
+  [-20,-10,0,10,20].forEach(c=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(mf(from),t);o.frequency.exponentialRampToValueAtTime(mf(n),t+.07);
+    o.detune.value=c;vg.connect(o.detune);o.connect(f);o.start(t);o.stop(t+dur+.35)});
+  const sq=a.createOscillator(),sqg=a.createGain();sq.type='square';sq.frequency.value=mf(n-12);sqg.gain.value=.35;sq.connect(sqg).connect(f);sq.start(t);sq.stop(t+dur+.35);
+  f.connect(g).connect(MUSBUS);send(g,.5,.45);v.start(t);v.stop(t+dur+.35)}
+// strings / choir pad: 7-voice supersaw, slow swell, lots of hall
+function padV(n,t,dur,vol){const a=AC,f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.Q.value=.5;
+  f.frequency.setValueAtTime(600,t);f.frequency.linearRampToValueAtTime(1700,t+dur*.6);f.frequency.linearRampToValueAtTime(900,t+dur+.6);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*.6,t+.8);g.gain.setValueAtTime(vol*.6,t+Math.max(.9,dur-.2));g.gain.exponentialRampToValueAtTime(.0001,t+dur+.9);
+  const pn=a.createStereoPanner();pn.pan.value=(n%3-1)*.5;f.connect(g).connect(pn).connect(MUSBUS);send(g,.8,0);
+  [-24,-14,-6,0,6,14,24].forEach(c=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=mf(n);o.detune.value=c;o.connect(f);o.start(t);o.stop(t+dur+1)})}
+function tom(t,f){const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.6,t+.25);
+  g.gain.setValueAtTime(.38,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(MUSBUS);o.start(t);o.stop(t+.37)}
+function metalStep(step,t){
+  const s=step%16,B=BARS[Math.floor(step/16)%SONG_BARS],sec=B.sec,r=B.c.r,st=60/(MUS.party?80:72)/4,bar=16*st;
+  // choir: the whole chord, held for the bar
+  if(s===0&&(sec.choir||sec.soft))B.c.v.forEach(n=>padV(n,t,bar*.98,sec.soft?.07:.026));
+  // guitar + bass
+  const G=(at,len,mute)=>{if(s===at){gtr(r,t,len*st*(mute?.8:.97),mute);bass(r,t,len*st*.95)}};
+  switch(sec.gt){
+    case 'hold':G(0,8,false);G(8,8,false);break;
+    case 'verse':G(0,2,false);if(s>=2&&s%2===0)G(s,2,true);break;
+    case 'pre':if(B.last){G(0,16,false)}else{G(s,1,true)}break;
+    case 'break':G(0,6,false);G(6,2,true);G(10,2,true);G(12,4,false);break;
+    case 'outro':if(B.k===0)G(0,16,false);break;
+    case 'none':if(B.last)G(8,8,false);break;
+  }
+  // lead melody
+  const m=B.notes[s];if(m)leadV(m[0],t,m[1]*st*.97,sec.soft?.1:.085);
+  // drums
+  const dr=sec.dr;
+  if(B.last&&s>=12&&dr!=='intro'&&dr!=='outro'){if(s===12)tom(t,170);if(s===13)tom(t,140);if(s===14)tom(t,110);if(s===15)snare(t);return}   // fill into the next part
+  if(dr==='intro'){if(s===0&&B.k%2===0)tom(t,70);if(B.last&&s>=8)tom(t,s%2?90:75);return}
+  if(dr==='outro'){if(B.k===0&&s===0){kick(t);tom(t,70)}return}
+  if(dr==='main'){if(s===0||s===6||s===10)kick(t);if(s===8)snare(t);return}
+  if(dr==='verse'){if(s===0||s===3||s===6||s===10)kick(t);if(s===8)snare(t);return}
+  if(dr==='pre'){kick(t);if(s===8||(B.last&&s%4===0))snare(t);return}
+  if(dr==='chorus'){if(s%2===0)kick(t);if(s===8)snare(t);return}
+  if(dr==='break'){if(s===0||s===6||s===10||s===12)kick(t);if(s===8)snare(t);return}
+  if(dr==='solo'){kick(t);if(s===4||s===12)snare(t);return}
+}
 function schedStep(step,t){
+  if(MUS.metal){metalStep(step,t);return}
   const bar=Math.floor(step/8)%4,s=step%8,ch=PROG[bar],pt=MUS.party;
   if(s===0)voice(ch[0]-24,t,.4,'triangle',.22);
   if(s===4)voice(ch[0]-17,t,.35,'triangle',.18);
@@ -814,7 +1047,7 @@ function musicStart(){
     if(!AC)return;
     if(MUS.next<AC.currentTime)MUS.next=AC.currentTime+.05;
     while(MUS.next<AC.currentTime+.15){
-      schedStep(MUS.step,MUS.next);MUS.next+=60/(MUS.party?132:104)/2;MUS.step++;
+      schedStep(MUS.step,MUS.next);MUS.next+=MUS.metal?60/(MUS.party?80:72)/4:60/(MUS.party?132:104)/2;MUS.step++;
       if(MUS.step%64===0)MUS.phrase=genPhrase();
     }
   },25);
@@ -832,7 +1065,7 @@ function ctx(b,idx,w){
     row:g.slice(r*S.cols,r*S.cols+S.cols)};
 }
 const wishOk=(b,idx,w)=>WISH[w.type].ok(ctx(b,idx,w));
-const isHappy=b=>b.pos>=0&&b.wishes.every(w=>wishOk(b,b.pos,w));
+const isHappy=b=>b.pos>=0&&!b.broken&&b.wishes.every(w=>wishOk(b,b.pos,w));
 // evaluate b as if it were at idx (occupant swaps into b's old spot)
 function hypothetical(b,idx,fn){
   const from=b.pos, occ=S.grid[idx];
@@ -870,8 +1103,26 @@ function loadPuzzle(p,mode,num){
 function dailyPuzzle(num,level){
   const L=LV(level),fz=(typeof window!=='undefined'&&window[L.frozen])||{};
   if(fz[num])loadPuzzle(fz[num],'daily',num);
-  else generate(dailyCfg(num,L.id),mulberry32(dailySeed(num,L.id)));
-  S.level=L.id;
+  else{generate(dailyCfg(num,L.id),mulberry32(dailySeed(num,L.id)));if(L.extra)addDecoys(L.extra,mulberry32(dailySeed(num,L.id)^0x5bd1e995))}
+  S.level=L.id;S.xt=L.id==='extreme';
+}
+// EXTREME: extra books nobody needs, with three tricky wishes each (solution slot -1 = stays on the cart)
+function addDecoys(n,rng){
+  const inPlay=[...new Set(S.books.map(b=>b.genre))],decor=S.grid.filter(c=>c&&c.t==='decor').map(c=>c.kind);
+  const used=new Set(S.books.map(b=>b.title));
+  for(let k=0;k<n;k++){
+    const g=pick(inPlay,rng);let pool=G(g).titles.filter(x=>!used.has(x));if(!pool.length)pool=G(g).titles;
+    const title=pick(pool,rng);used.add(title);
+    const b={t:'book',id:S.books.length,genre:g,title,wishes:[],legend:false,h:64+Math.floor(rng()*25),pos:-1,happy:false,sadSince:0,gloomy:false};
+    const cands=['window','corner','top','bottom','edge','alone','social','same','rowOnly','bookends','middle'].map(x=>({type:x}));
+    inPlay.forEach(o=>{if(o!==g)cands.push({type:'like',g:o},{type:'rowWith',g:o});cands.push({type:'dislike',g:o},{type:'above',g:o},{type:'below',g:o},{type:'leftOf',g:o})});
+    decor.forEach(d=>cands.push({type:'near',d}));if(decor.includes('cat'))cands.push({type:'nocat'});
+    let pool2=shuffle(cands,rng);
+    while(b.wishes.length<3&&pool2.length){const w=pool2.shift();b.wishes.push(w);pool2=pool2.filter(x=>x.type!==w.type)}
+    b.line=b.wishes.map((w,i)=>{const L=WISH[w.type].lines,l=fill(pick(Array.isArray(L)?L:L[w.d],rng),b,w);return i===0?l:(i===1?' Also, ':' AND ')+l.replace(/^./,c=>c.toLowerCase())}).join('');
+    S.books.push(b);S.sol[b.id]=-1;
+  }
+  S.cart=shuffle(S.books.map(b=>b.id),rng);
 }
 
 /* ---------- generator: build a solved full shelf, then derive wishes from it ---------- */
@@ -942,7 +1193,17 @@ const LEVELS=[
   {id:'medium',em:'🌿',salt:2000003,rows:3,cols:4,nd:2,ng:5,two:.25,legend:.05,diff:1.15,frozen:'BOOKLE_DAILIES_MEDIUM'},
   {id:'hard',  em:'🌳',salt:0,      rows:3,cols:5,nd:3,ng:6,two:.45,legend:.08,diff:1.45,frozen:'BOOKLE_DAILIES'}
 ];
-const LV=id=>LEVELS.find(l=>l.id===id)||LEVELS[2];
+// EXTREME: hidden 4th level, 2 rows and 2 columns more than Hard, plus 3 decoy books
+const XLEVEL={id:'extreme',em:'🔥',salt:3000003,rows:5,cols:7,nd:5,ng:8,two:.45,legend:.08,diff:1.45,extra:3,frozen:'BOOKLE_DAILIES_EXTREME'};
+const ALL_LEVELS=[...LEVELS,XLEVEL];
+const LV=id=>ALL_LEVELS.find(l=>l.id===id)||LEVELS[2];
+const shownLevels=()=>P.extreme?ALL_LEVELS:LEVELS;
+const lvCount=l=>l.rows*l.cols-l.nd+(l.extra||0);
+const RAGE_MS=30000;   // EXTREME: a grumpy book has a breakdown after 30s. Touching or moving it restarts the timer.
+const rageLeft=ago=>Math.min(RAGE_MS/1000,Math.max(0,Math.ceil((RAGE_MS-ago)/1000)));
+const goalN=()=>S.xt?S.books.length-XLEVEL.extra:S.books.length;
+const puzzleSolved=()=>S.xt?S.grid.every(c=>c)&&S.books.every(b=>b.pos<0||b.happy):S.cart.length===0&&allHappy();
+let hcArmed=false;
 const lvName=id=>t('lv_'+LV(id).id);
 const lvLabel=id=>`${LV(id).em} ${lvName(id)}`;
 const dailySeed=(num,level)=>num*7919+1234567+LV(level).salt;
@@ -998,13 +1259,16 @@ function bookEl(b,where){
   el.dataset.id=b.id;
   const st=where==='shelf'?(b.happy?'happy':'sad'):(where==='panel'?(b.pos<0?'wait':(b.happy?'happy':'sad')):'wait');
   el.classList.add(st);
+  if(where==='shelf'&&b.broken)el.classList.add('broken');
+  const rage=where==='shelf'&&S.xt&&!b.happy&&!b.broken&&b.sadSince&&!S.done,ago=rage?Date.now()-b.sadSince:0;
   if(where==='shelf'&&b.happy){
     const c=b.pos%S.cols,now=performance.now();
     if(S.party)el.style.animationDelay=-((now+c*110)%909)+'ms';
     else{el.style.animationDelay=-(now%1154)+'ms';if(c%2)el.classList.add('alt')}
   }
-  el.innerHTML=(b.legend?'<span class="seal">★</span>':'')+`<div class="wi">${b.wishes.map(w=>`<span>${WISH[w.type].icon(w,b)}</span>`).join('')}</div><div class="face"><span class="eye l"></span><span class="eye r"></span><span class="blush l"></span><span class="blush r"></span><span class="mouth"></span></div>`+
-    (where==='shelf'?`<span class="badge">${b.happy?'💖':'💢'}</span>`:'')+(where==='shelf'&&b.gloomy&&!b.happy?'<span class="cloud">🌧️</span>':'');
+  el.innerHTML=(b.legend?'<span class="seal">★</span>':'')+`<div class="wi">${b.wishes.map(w=>`<span>${WISH[w.type].icon(w,b)}</span>`).join('')}</div><div class="face"><span class="brow l"></span><span class="brow r"></span><span class="eye l"></span><span class="eye r"></span><span class="blush l"></span><span class="blush r"></span><span class="mouth"></span></div>`+
+    (where==='shelf'?`<span class="badge">${b.broken?'🤯':b.happy?(S.xt?'👌':'💖'):'💢'}</span>`:'')+
+    (rage?`<span class="steam" style="--rt:${RAGE_MS}ms;animation-delay:-${ago}ms,0s">💨</span>`:'')+(where==='shelf'&&b.gloomy&&!b.happy?'<span class="cloud">🌧️</span>':'');
   if(S.sel===b.id&&where!=='panel')el.classList.add('sel');
   return el;
 }
@@ -1023,7 +1287,8 @@ function render(){
       const i=r*cols+c,cell=S.grid[i];
       const s=document.createElement('div');s.className='slot'+(c===0?' sunny':'')+(c===cols-1?' quiet':'');s.dataset.idx=i;
       if(sel&&!cell)s.classList.add('target');
-      if(isB(cell)){const be=bookEl(cell,'shelf');if(wishFilter)be.classList.add(passes(cell)?'match':'dim');s.appendChild(be)}
+      if(isB(cell)){const be=bookEl(cell,'shelf');if(wishFilter)be.classList.add(passes(cell)?'match':'dim');s.appendChild(be);
+        if(S.xt&&!cell.happy&&!cell.broken&&cell.sadSince&&!S.done){const ago=Date.now()-cell.sadSince;s.insertAdjacentHTML('beforeend',`<span class="rage" data-id="${cell.id}" style="--rt:${RAGE_MS}ms"><i style="animation-delay:-${ago}ms"></i><b>${rageLeft(ago)}s</b></span>`)}}
       else if(cell&&cell.t==='decor'){const d=document.createElement('div');d.className='decor '+cell.kind+(wanted.has(cell.kind)?' wanted':'');d.textContent=DECOR[cell.kind].emoji;d.dataset.decor=cell.kind;d.title=dName(cell.kind);s.appendChild(d)}
       row.appendChild(s);
     }
@@ -1042,12 +1307,14 @@ function render(){
   const room=$('#room');room.classList.toggle('party',S.party);room.classList.toggle('disco',S.mode==='lib'&&owns('disco'));
   const li=$('#lights');li.classList.toggle('on',S.mode==='lib'&&owns('lights'));
   if(!li.children.length){const cs=['#ff8fb1','#ffd166','#8fd3ff','#b4f08c','#c9a0ff'];li.innerHTML=Array.from({length:14},(_,i)=>`<b style="background:${cs[i%5]};animation-delay:${i*.13}s"></b>`).join('')}
+  document.body.classList.toggle('xtreme',!!S.xt);document.body.classList.toggle('hardcore',!!S.hc);
+  if(MUS.metal!==!!S.xt){MUS.metal=!!S.xt;MUS.step=0}
   renderHud();renderPanel();
 }
 function renderHud(){
-  const happy=S.books.filter(b=>b.happy).length,n=S.books.length;
+  const happy=S.books.filter(b=>b.happy).length,n=goalN();
   $('#progFill').style.width=(happy/n*100)+'%';
-  $('#progTxt').textContent=t('prog',S.mode==='daily',S.mode==='daily'?`${S.num} · ${lvLabel(S.level)}`:S.num,P.day,happy,n,S.moves,S.combo);
+  $('#progTxt').textContent=t('prog',S.mode==='daily',S.mode==='daily'?`${S.num} · ${lvLabel(S.level)}${S.hc?' ☢️':''}`:S.num,P.day,happy,n,S.moves,S.combo);
   $('#inkLbl').textContent='💧 '+P.ink;
   $('#inkLbl').style.display=S.mode==='daily'?'none':'';
   $('#shopBtn').style.display=S.mode==='daily'?'none':'';
@@ -1060,7 +1327,7 @@ function renderHud(){
   if(S.mode==='daily'){cb.textContent=S.done?t('shareBtn'):t('makeHappy');cb.disabled=!S.done;cb.classList.toggle('pulse',S.done)}
   else{cb.textContent=S.cart.length?t('booksLeft',S.cart.length):(happy===n?t('closeNight')+' ✨':t('closeNight'));cb.disabled=S.cart.length>0;cb.classList.toggle('pulse',!S.cart.length&&happy===n)}
   $('#hintBtn').textContent=S.mode==='daily'?t('hintDaily'):t('hintLib');
-  $('#hintBtn').disabled=S.done;
+  $('#hintBtn').disabled=S.done||!!S.dead;
 }
 let tipI=0;
 function renderPanel(){
@@ -1177,7 +1444,9 @@ function evalAll(){
 }
 function place(id,idx){
   const b=S.books[id],cell=S.grid[idx];
+  if(S.dead){render();return}
   if(cell&&cell.t==='decor'){SFX.nope();if(cell.kind==='cat')toast(t('catRefuses'),2400);render();return}
+  if(b.broken||(isB(cell)&&cell.broken)){SFX.nope();toast(t('xBroken'),2600);S.sel=null;render();return}
   if(b.pos===idx){S.sel=null;render();return}
   const from=b.pos;
   if(isB(cell)){
@@ -1188,10 +1457,12 @@ function place(id,idx){
   } else {if(from<0)S.cart.splice(S.cart.indexOf(id),1);else S.grid[from]=null;SFX.place()}
   S.grid[idx]=b;b.pos=idx;b.sadSince=0;S.moves++;S.sel=null;
   afterMove(b);
+  // HARDCORE: a book that is not in its answer-key spot AND is unhappy there goes nuclear
+  if(S.hc&&!S.hinting&&!S.done&&idx!==S.sol[id]&&!b.happy)explode(b);
 }
 function toCart(id){
-  const b=S.books[id];if(b.pos<0)return;
-  S.grid[b.pos]=null;b.pos=-1;S.cart.push(id);S.moves++;S.sel=null;SFX.place();S.combo=0;
+  const b=S.books[id];if(b.pos<0||S.dead)return;
+  S.grid[b.pos]=null;b.pos=-1;b.broken=false;S.cart.push(id);S.moves++;S.sel=null;SFX.place();S.combo=0;
   afterMove(null);
 }
 function afterMove(b){
@@ -1203,8 +1474,8 @@ function afterMove(b){
     const r=rectOf(b.id);
     if(b.happy){
       SFX.happy(S.combo);
-      say(b.id,pick(gF(b.genre,'happy').concat(LA(GENERIC_HAPPY,'genericHappy'))));
-      if(r){burst(r.left+r.width/2,r.top,['💖','✨','💕','⭐'],b.legend?14:6+Math.min(S.combo,8));
+      say(b.id,S.xt?pickT('xOk'):pick(gF(b.genre,'happy').concat(LA(GENERIC_HAPPY,'genericHappy'))));
+      if(r){burst(r.left+r.width/2,r.top,S.xt?['👌','🔥']:['💖','✨','💕','⭐'],b.legend?14:6+Math.min(S.combo,8));
         if(S.combo>=2)setTimeout(()=>ftxt(r.left+r.width/2,r.top-30,`${LA(COMBO_WORDS,'combo')[Math.min(S.combo,8)]} ×${S.combo}`,S.combo>=5?'big':''),200)}
       animBook(b.id,'joy',600);
       sticker('smile');
@@ -1225,6 +1496,7 @@ function afterMove(b){
   if(rip&&b)setTimeout(SFX.ripple,180);
   checkRows();
   checkState();
+  checkUnlock();
 }
 function checkRows(){
   for(let r=0;r<S.rows;r++){
@@ -1241,19 +1513,31 @@ function checkRows(){
     } else if(!full)S.rowDone[r]=false;
   }
 }
+// EXTREME solved in HARDCORE: golden rays, a crown, fireworks, two banners and the big fanfare
+function epicWin(){
+  epicFanfare();
+  const g=document.createElement('div');g.className='glory';g.innerHTML='<div class="rays"></div><div class="crown">👑</div>';document.body.appendChild(g);setTimeout(()=>g.remove(),8000);
+  setTimeout(()=>banner(t('epicBanner'),t('epicSub')),1100);
+  setTimeout(()=>{banner(t('epicBanner2'),t('epicSub2'));quake();confetti(240)},4350);
+  confetti(140);
+  for(let i=0;i<18;i++)setTimeout(()=>burst(Math.random()*innerWidth,innerHeight*(.08+Math.random()*.55),['🎆','🎇','✨','🔥','☢️','👑','🏆','⭐'],14),800+i*330);
+  setTimeout(()=>{const hb=S.books.filter(b=>b.pos>=0);for(let i=0;i<4&&hb.length;i++){const b=hb.splice(Math.floor(Math.random()*hb.length),1)[0];setTimeout(()=>say(b.id,pickT('epicLines'),true),i*600)}},5200);
+  sticker('legendhc');
+}
 function celebrate(){
   if(!S.wasAll)return;
   S.party=true;MUS.party=true;render();
-  SFX.fanfare();confetti(110);banner(pick(LA(BANNERS,'banners')),t('allHappyBanner',S.books.length));
+  if(S.xt&&S.hc){epicWin();return}
+  SFX.fanfare();confetti(110);banner(pick(LA(BANNERS,'banners')),t('allHappyBanner',goalN()));
   const r=$('#room').getBoundingClientRect();for(let i=0;i<6;i++)setTimeout(()=>burst(r.left+Math.random()*r.width,r.top+Math.random()*r.height*.8,['💖','✨','🎉','📚','⭐','🎶'],8),i*140);
   setTimeout(()=>{const hb=S.books.filter(b=>b.pos>=0);for(let i=0;i<3&&hb.length;i++){const b=hb.splice(Math.floor(Math.random()*hb.length),1)[0];setTimeout(()=>say(b.id,pick(LA(PARTY,'party')),true),i*700)}},900);
   if(S.mode==='lib'&&owns('disco'))sticker('disco');
 }
 function checkState(){
-  const all=S.cart.length===0&&allHappy();
+  const all=puzzleSolved();
   if(all&&!S.wasAll){
     S.wasAll=true;setTimeout(celebrate,350);
-    if(S.mode==='daily'&&!S.done){S.done=true;setTimeout(finishDaily,3200)}
+    if(S.mode==='daily'&&!S.done){S.done=true;setTimeout(finishDaily,S.xt&&S.hc?8200:3200)}
     else if(S.mode==='lib')setTimeout(()=>toast(t('everyoneHappy')),2800);
   } else if(!all){S.wasAll=false;if(S.party){S.party=false;MUS.party=false;render()}}
   if(S.mode==='lib'&&!S.cart.length&&!S.catDone&&S.grid.some(c=>c&&c.kind==='cat')){
@@ -1297,18 +1581,106 @@ setInterval(()=>{
   if(changed&&S.sel==null)render();
   const sad=S.books.filter(b=>b.pos>=0&&!b.happy&&b.sadSince&&now-b.sadSince>2500);
   if(!sad.length||Math.random()<.2)return;
-  let b=pick(sad);if(sad.length>1&&b.id===S.lastDrama)b=pick(sad.filter(x=>x.id!==S.lastDrama));
+  const ripe=sad.filter(x=>now-x.sadSince>16000&&!x.tantrumDone);
+  let b=ripe.length&&Math.random()<.6?pick(ripe):pick(sad);if(!ripe.includes(b)&&sad.length>1&&b.id===S.lastDrama)b=pick(sad.filter(x=>x.id!==S.lastDrama));
   S.lastDrama=b.id;drama(b,now-b.sadSince>16000&&!b.tantrumDone);
+  if(b.tantrumDone)checkUnlock();
 },3300);
+
+/* ================= EXTREME ================= */
+// secret unlock: a full row of grumpy books that ALL had a tantrum, and not a single happy book anywhere on the shelf
+function checkUnlock(){
+  if(P.extreme||!S||S.xt||S.dead)return;
+  if(S.books.some(b=>b.pos>=0&&b.happy))return;
+  for(let r=0;r<S.rows;r++){
+    const cells=S.grid.slice(r*S.cols,r*S.cols+S.cols),bs=cells.filter(isB);
+    if(cells.every(c=>c)&&bs.length>=2&&bs.every(b=>!b.happy&&b.tantrumDone)){unlockExtreme(r);return}
+  }
+}
+function unlockExtreme(r){
+  P.extreme=true;saveP();
+  const rowEl=shelfEl.children[r];if(rowEl){rowEl.classList.add('shine');setTimeout(()=>rowEl.classList.remove('shine'),1100)}
+  document.body.classList.remove('blackout');void document.body.offsetWidth;document.body.classList.add('blackout');setTimeout(()=>document.body.classList.remove('blackout'),2900);
+  SFX.unlock();quake();
+  setTimeout(()=>banner(t('xUnlock'),t('xUnlockSub')),500);
+  setTimeout(()=>toast(t('xUnlockToast'),7000),1600);
+  setTimeout(()=>sticker('extreme'),2600);
+}
+function quake(){const a=$('#app');a.classList.remove('quake');void a.offsetWidth;a.classList.add('quake');setTimeout(()=>a.classList.remove('quake'),650)}
+function flyToCart(ids){
+  const cr=cartEl.getBoundingClientRect();
+  ids.forEach((id,i)=>{const el=bookNode(id);if(!el)return;const r=el.getBoundingClientRect();
+    const c=el.cloneNode(true);c.classList.remove('sel','joy','shake','dim','match');
+    c.style.cssText+=`;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;max-width:none;margin:0;z-index:960;pointer-events:none;animation:none`;
+    c.querySelectorAll('.rage,.steam,.badge').forEach(x=>x.remove());
+    document.body.appendChild(c);
+    const dx=cr.left+cr.width*(.15+Math.random()*.7)-r.left,dy=cr.top+cr.height*.4-r.top;
+    c.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${dy*.5-120-Math.random()*90}px) rotate(${Math.random()*400-200}deg)`},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*720-360}deg) scale(.8)`}],
+      {duration:700+i*30,easing:'ease-in'}).onfinish=()=>c.remove();
+  });
+}
+// the rage bar is full: this book stays and slams the shelf, everybody else flies back to the cart
+function breakdown(b){
+  const others=S.books.filter(o=>o!==b&&o.pos>=0&&!o.broken);
+  flyToCart(others.map(o=>o.id));
+  b.broken=true;S.combo=0;S.sel=null;
+  others.forEach(o=>{S.grid[o.pos]=null;o.pos=-1;S.cart.push(o.id)});
+  SFX.breakdown();quake();evalAll();S.rowDone={};render();checkState();
+  setTimeout(()=>say(b.id,gF(b.genre,'tantrum'),false,true),250);
+  toast(t('xBreak',esc(tTitle(b.title))),4500);
+  stat('breakdowns');sticker('meltdown');saveP();
+}
+let xtLast=Date.now();
+setInterval(()=>{
+  const now=Date.now(),dt=now-xtLast;xtLast=now;
+  if(!S||!S.xt||S.done||S.dead)return;
+  const paused=document.hidden||!$('#modal').classList.contains('hidden')||!$('#title').classList.contains('hidden');
+  if(paused){S.books.forEach(b=>{if(b.sadSince)b.sadSince+=dt});S.xtPaused=true;return}
+  if(S.xtPaused){S.xtPaused=false;if(!drag)render()}
+  // timers never pause for a slamming book; they only stop when a book is happy
+  if(S.books.some(b=>b.broken&&b.pos>=0)&&now-(S.lastSlam||0)>=500){S.lastSlam=now;SFX.slam()}
+  document.querySelectorAll('.rage[data-id] b').forEach(el=>{const o=S.books[+el.parentNode.dataset.id];if(o&&o.sadSince)el.textContent=rageLeft(now-o.sadSince)+'s'});
+  if(drag&&drag.moved)return;
+  const b=S.books.find(o=>o.pos>=0&&!o.happy&&!o.broken&&o.sadSince&&now-o.sadSince>=RAGE_MS);
+  if(b)breakdown(b);
+},250);
+
+/* ================= HARDCORE ================= */
+function explode(b){
+  S.dead=true;S.sel=null;hideTip();
+  const r=rectOf(b.id)||{left:innerWidth/2,top:innerHeight/2,width:0,height:0},x=r.left+r.width/2,y=r.top+r.height;
+  const el=bookNode(b.id);if(el)el.style.visibility='hidden';
+  SFX.nuke();quake();
+  const fl=document.createElement('div');fl.className='flash';document.body.appendChild(fl);setTimeout(()=>fl.remove(),1400);
+  const nk=document.createElement('div');nk.className='nuke';nk.innerHTML='<div class="cap"></div><div class="stem"></div><div class="base"></div>';
+  nk.style.left=x+'px';nk.style.top=y+'px';document.body.appendChild(nk);setTimeout(()=>nk.remove(),2000);
+  burst(x,y-40,['☢️','💥','🔥','☁️','⚠️'],26);setTimeout(()=>burst(x,y-120,['☢️','💥','☁️'],14),300);
+  stat('nukes');sticker('nuke');saveP();renderHud();
+  setTimeout(()=>{
+    openModal(`<h2>☢️ ${t('hcBoom')}</h2><p style="text-align:center">${t('hcBoomTxt',esc(tTitle(b.title)))}</p>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn sec" id="mHome">${t('hcHome')}</button><button class="btn" id="mRetry">${t('hcRetry')}</button></div>`,false);
+    $('#mRetry').onclick=()=>startDaily(S.num,S.level,true);$('#mHome').onclick=showTitle;
+  },1900);
+}
 
 /* ================= input ================= */
 let drag=null;
+// EXTREME: touching a grumpy shelved book calms it: its 30s timer starts over
+function calmTouch(id){
+  const b=S&&S.books[id];if(!S||!S.xt||S.done||S.dead||!b||b.pos<0||b.happy||b.broken||!b.sadSince)return;
+  b.sadSince=Date.now();b.gloomy=false;tone(560,0,.18,'sine',.05,400);
+  const bar=document.querySelector(`.rage[data-id="${id}"]`);
+  if(bar){const i=bar.querySelector('i');i.style.animation='none';void i.offsetWidth;i.style.animation='';i.style.animationDelay='0ms';
+    bar.querySelector('b').textContent=RAGE_MS/1000+'s';const sl=bar.parentNode;sl.classList.remove('calm');void sl.offsetWidth;sl.classList.add('calm');setTimeout(()=>sl.classList.remove('calm'),650)}
+  const st=document.querySelector(`#shelf .book[data-id="${id}"] .steam`);if(st){st.style.animation='none';void st.offsetWidth;st.style.animation='';st.style.animationDelay='0ms,0s'}
+}
 function slotAt(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;return el.closest('.slot')||(el.closest('.cart,.cartwrap')?'cart':null)}
 document.addEventListener('pointerdown',e=>{
   unlockAudio();
   if(drag&&drag.ghost)drag.ghost.remove();
+  if(S&&S.dead){drag=null;return}
   const bk=e.target.closest('#shelf .book,#cart .book');
-  if(bk){drag={id:+bk.dataset.id,x:e.clientX,y:e.clientY,el:bk,moved:false,ghost:null,last:null};e.preventDefault();return}
+  if(bk){drag={id:+bk.dataset.id,x:e.clientX,y:e.clientY,el:bk,moved:false,ghost:null,last:null};e.preventDefault();calmTouch(+bk.dataset.id);return}
   drag=null;
 });
 document.addEventListener('pointermove',e=>{
@@ -1378,9 +1750,11 @@ $('#hintBtn').addEventListener('click',()=>{
   if(!cands.length){toast(t('allPlaced'));return}
   cands.sort((a,b)=>(a.pos<0?0:1)-(b.pos<0?0:1));
   const b=cands[0],target=S.sol[b.id],occ=S.grid[target];
+  if(S.dead)return;
   if(S.mode==='lib'){P.ink-=5;saveP()}
   S.hints++;SFX.flutter();
-  if(isB(occ)&&occ!==b){S.grid[target]=null;occ.pos=-1;S.cart.push(occ.id)}
+  if(target<0){toCart(b.id);S.moves--;renderHud();toast(t('whisper',esc(tTitle(b.title)),pickT('whisperLines')),2600);return}
+  if(isB(occ)&&occ!==b){S.grid[target]=null;occ.pos=-1;occ.broken=false;S.cart.push(occ.id)}
   S.hinting=true;place(b.id,target);S.hinting=false;S.moves--;
   renderHud();
   toast(t('whisper',esc(tTitle(b.title)),pickT('whisperLines')),2600);
@@ -1440,12 +1814,21 @@ function closeDay(){
 $('#closeBtn').addEventListener('click',()=>{if(S.mode==='lib')closeDay();else if(S.done)showDailyResult()});
 
 /* ---------- daily ---------- */
-function startDaily(num,level){
+function startDaily(num,level,hc){
   const today=dailyNum();num=num||today;level=LV(level).id;
-  dailyPuzzle(num,level);S.startedOn=today;
+  // the big EXTREME file is only fetched when someone actually plays EXTREME
+  const L=LV(level);
+  if(L.extra&&!window[L.frozen]&&!startDaily.loading){
+    startDaily.loading=true;const sc=document.createElement('script');sc.src='dailies-extreme.js';
+    sc.onload=sc.onerror=()=>{startDaily.loading=false;if(!window[L.frozen])window[L.frozen]={};startDaily(num,level,hc)};
+    document.head.appendChild(sc);return;
+  }
+  dailyPuzzle(num,level);S.startedOn=today;S.hc=!!hc&&!!P.hardcore;
   closeModal();$('#title').classList.add('hidden');MUS.party=false;render();unlockAudio();
   if(resMap(level)[num]){S.replay=true;toast(t('replay',`${num} · ${lvLabel(level)}`),3500)}
   else if(num<today)toast(t('late',num,dayLabel(num)),4000)
+  if(S.hc)setTimeout(()=>toast(t('hcStart'),4500),400);
+  if(S.xt)setTimeout(()=>toast(t('xStart'),6500),S.hc?1400:400);
   if(!P.help){P.help=true;saveP();setTimeout(showHelp,300)}
 }
 function rankFor(moves,n,hints){
@@ -1457,31 +1840,43 @@ function rankFor(moves,n,hints){
 }
 function finishDaily(){
   const num=S.num,map=resMap(S.level);let charm=null;
+  const blind=S.hc&&!map[num];
+  if(S.hc){const hm=hcRes(S.level);if(!hm[num]){hm[num]={m:S.moves,h:S.hints,blind:blind?1:0};saveD()}S.hcWin=hm[num].blind?'blind':'hc';sticker('hardcore');if(hm[num].blind)sticker('blindhc')}
+  if(S.xt&&!P.hardcore){P.hardcore=true;saveP();S.newHC=true}
   if(!map[num]){
     const onTime=num===S.startedOn;   // started on its own day (finishing after midnight still counts)
-    map[num]=onTime?{m:S.moves,h:S.hints,n:S.books.length}:{m:S.moves,h:S.hints,n:S.books.length,late:1};
+    map[num]=onTime?{m:S.moves,h:S.hints,n:goalN()}:{m:S.moves,h:S.hints,n:goalN(),late:1};
     // the streak counts days: the first on-time solve of any level keeps it going
     if(onTime&&D.last!==num){D.streak=(D.last===num-1)?D.streak+1:1;D.last=num;D.best=Math.max(D.best,D.streak)}
     D.played++;saveD();
     S.books.forEach(b=>{if(!P.dex.includes(b.title))P.dex.push(b.title);if(b.legend&&!P.gold.includes(b.title))P.gold.push(b.title)});
     charm=rollCharm();saveP();
-    sticker('daily1');if(onTime&&D.streak>=3)sticker('daily3');if(S.hints===0&&S.moves<=S.books.length)sticker('mind');checkCollStickers();
+    sticker('daily1');if(onTime&&D.streak>=3)sticker('daily3');if(S.hints===0&&S.moves<=goalN())sticker('mind');checkCollStickers();
   }
   render();showDailyResult(charm);
 }
 function shareText(num,level){
-  const r=resMap(level)[num];if(!r)return '';
-  return t('share',`${num} ${lvLabel(level)}`,r.n,r.m,r.h,rankFor(r.m,r.n,r.h));
+  const r=resMap(level)[num];if(!r)return '';const hc=hcRes(level)[num];
+  return t('share',`${num} ${lvLabel(level)}`,r.n,r.m,r.h,rankFor(r.m,r.n,r.h)).replace(/(?:💖){16,}/u,m=>m.match(/(?:💖){1,10}/gu).join('\n'))+(hc?'\n'+t('hcShare',!!hc.blind):'');
 }
 // three level buttons for one day (title screen, result card, calendar day)
 function levelButtons(num,cur){
-  return LEVELS.map(l=>{const r=resMap(l.id)[num];
-    return `<button class="lvbtn ${r?'done':''} ${l.id===cur?'cur':''}" data-lv="${l.id}" data-n="${num}"><span class="le">${l.em}</span>${lvName(l.id)}<small>${r?'✓ '+rankFor(r.m,r.n,r.h).split(' ')[0]:t('lvBooks',l.rows*l.cols-l.nd)}</small></button>`}).join('');
+  return shownLevels().map(l=>{const r=resMap(l.id)[num],hc=hcRes(l.id)[num];
+    return `<button class="lvbtn ${r?'done':''} ${l.id===cur?'cur':''} ${l.id==='extreme'?'xt':''}" data-lv="${l.id}" data-n="${num}"><span class="le">${l.em}</span>${lvName(l.id)}<small>${r?'✓ '+rankFor(r.m,r.n,r.h).split(' ')[0]:t('lvBooks',lvCount(l))}${hc?(hc.blind?' 🙈':' ☢️'):''}</small></button>`}).join('');
 }
-function wireLevels(root){root.querySelectorAll('.lvbtn').forEach(b=>b.onclick=()=>{unlockAudio();startDaily(+b.dataset.n,b.dataset.lv)})}
+// level buttons plus (once unlocked) the atomic Hardcore switch
+function levelBlock(num,cur){
+  return `<div class="lvrow" style="--n:${shownLevels().length}">${levelButtons(num,cur)}</div>`+
+    (P.hardcore?`<button class="hcbtn ${hcArmed?'on':''}" type="button">${hcArmed?t('hcOn'):t('hcOff')}</button>`:'');
+}
+function wireLevels(root){
+  root.querySelectorAll('.lvbtn').forEach(b=>b.onclick=()=>{unlockAudio();startDaily(+b.dataset.n,b.dataset.lv,hcArmed)});
+  root.querySelectorAll('.hcbtn').forEach(h=>h.onclick=()=>{hcArmed=!hcArmed;unlockAudio();if(hcArmed){tone(880,0,.12,'square',.05);tone(660,.14,.12,'square',.05)}else SFX.tick();
+    h.classList.toggle('on',hcArmed);h.textContent=hcArmed?t('hcOn'):t('hcOff')});
+}
 function openDayPicker(num){
   openModal(`<h2>☀️ Bookle #${num}</h2><p style="text-align:center;margin:0 0 4px;color:var(--muted)">${dayLabel(num)}</p>
-    <div class="dcard"><div class="lvrow">${levelButtons(num)}</div></div><p class="callegend">${t('pickLevel')}</p>`);
+    <div class="dcard">${levelBlock(num)}</div><p class="callegend">${t('pickLevel')}</p>`);
   wireLevels($('#modalCard'));
 }
 function showDailyResult(charm){
@@ -1490,8 +1885,10 @@ function showDailyResult(charm){
   openModal(`<h2>☀️ Daily Bookle #${num} · ${lvLabel(level)}</h2>
     <p style="text-align:center;margin:0 0 6px">${pickT('dailyLines')}</p>
     <div class="share">${esc(st)}</div>
+    ${S.hcWin?`<p style="text-align:center;font-weight:700;margin:6px 0">${S.hcWin==='blind'?t('hcBlind'):t('hcDone')}</p>`:''}
+    ${S.newHC?`<p style="text-align:center;margin:6px 0">${t('hcUnlocked')}</p>`:''}
     ${charm?revealHTML('rv'):''}
-    <div class="dcard"><div class="lvrow">${levelButtons(num,level)}</div></div>
+    <div class="dcard">${levelBlock(num,level)}</div>
     <div class="sumrow"><span>${t('dStreak')}</span><b>${D.streak}${r.late?` <small style="color:var(--muted);font-weight:400">${t('lateNote')}</small>`:''}</b></div>
     <div class="sumrow"><span>${t('bestStreak')}</span><b>${D.best}</b></div>
     <div class="sumrow"><span>${t('played')}</span><b>${D.played}</b></div>
@@ -1524,8 +1921,10 @@ function renderCalendar(){
     const rs=LEVELS.map(l=>resMap(l.id)[n]),k=rs.filter(Boolean).length,late=rs.some(r=>r&&r.late);
     const cls=['day',k?'solved':'',late?'late':'',n===today?'today':''].join(' ');
     const em=n>today?'🔒':k===3?'🌟':n===today?'☀️':'📦';
-    const tip=`Bookle #${n} · `+LEVELS.map((l,i)=>l.em+(rs[i]?'✓':'–')).join(' ');
-    cells+=`<button class="${cls}" data-n="${n}" ${n>today?'disabled':''} title="${tip}"><span class="e">${em}</span>${d}<span class="dots">${rs.map(r=>`<i class="${r?'on':''}"></i>`).join('')}</span></button>`;
+    const lv=shownLevels(),ra=lv.map(l=>resMap(l.id)[n]),hs=lv.map(l=>(D.hc&&D.hc[l.id]||{})[n]);
+    const tip=`Bookle #${n} · `+lv.map((l,i)=>l.em+(ra[i]?'✓':'–')+(hs[i]?'☢':'')).join(' ');
+    cells+=`<button class="${cls}" data-n="${n}" ${n>today?'disabled':''} title="${tip}"><span class="e">${em}</span>${d}<span class="dots">${ra.map((r,i)=>`<i class="${r?'on':''} ${lv[i].id==='extreme'?'xt':''}"></i>`).join('')}</span>`+
+      (P.hardcore?`<span class="nukes">${hs.map(h=>`<i class="${h?'on':''}">☢</i>`).join('')}</span>`:'')+`</button>`;
   }
   const solved=solvedTotal(today);
   openModal(`<h2>${t('calTitle')}</h2>
@@ -1535,7 +1934,7 @@ function renderCalendar(){
     <div class="cal">${cells}</div>
     <div class="sumrow" style="margin-top:10px"><span>${t('solved')}</span><b>${solved} / ${today*3}</b></div>
     <div class="sumrow"><span>${t('streakBest')}</span><b>${D.streak} · ${D.best}</b></div>
-    <p class="callegend">${t('calLegend')}</p>`);
+    <p class="callegend">${t('calLegend')}${P.extreme?'<br>'+t('calLegendX'):''}${P.hardcore?'<br>'+t('calLegendHC'):''}</p>`);
   $('#calPrev').onclick=()=>{calYM=m?[y,m-1]:[y-1,11];renderCalendar()};
   $('#calNext').onclick=()=>{calYM=m<11?[y,m+1]:[y+1,0];renderCalendar()};
   document.querySelectorAll('.cal .day[data-n]').forEach(b=>b.onclick=()=>openDayPicker(+b.dataset.n));
@@ -1608,11 +2007,12 @@ $('#homeBtn').onclick=showTitle;
 
 /* ================= title ================= */
 function showTitle(){
-  closeModal();MUS.party=false;
+  closeModal();MUS.party=false;MUS.metal=false;
+  document.body.classList.remove('xtreme','hardcore');
   const num=dailyNum();
   const k=solvedOn(num);
   $('#dailySub').textContent=k?t('dailySolved',num,k,D.streak):t('dailyOpen',num);
-  $('#lvTitle').innerHTML=levelButtons(num);wireLevels($('#lvTitle'));
+  $('#lvTitle').innerHTML=levelBlock(num);wireLevels($('#lvTitle'));
   const todo=num*3-solvedTotal(num);
   $('#calSub').textContent=todo?t('calTodo',todo):t('calAll');
   $('#libSub').textContent=P.day>1?t('libSub',P.day,P.ink,P.dex.length,ALL_TITLES,Object.keys(P.charms).length,CHARMS.length):t('libNew');
@@ -1656,7 +2056,7 @@ const EXP=/[?&]export=(\d+)-(\d+)/.exec(location.search);
 if(EXP){
   const out={};
   const lv=LV((/[?&]level=(\w+)/.exec(location.search)||[])[1]).id;
-  for(let n=+EXP[1];n<=+EXP[2];n++){generate(dailyCfg(n,lv),mulberry32(dailySeed(n,lv)));out[n]=snapshot()}
+  for(let n=+EXP[1];n<=+EXP[2];n++){generate(dailyCfg(n,lv),mulberry32(dailySeed(n,lv)));if(LV(lv).extra)addDecoys(LV(lv).extra,mulberry32(dailySeed(n,lv)^0x5bd1e995));out[n]=snapshot()}
   document.title='export';document.body.innerHTML='<pre id="bookle-export"></pre>';
   $('#bookle-export').textContent=JSON.stringify(out);S=null;
   return;

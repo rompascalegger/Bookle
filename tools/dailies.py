@@ -3,12 +3,12 @@
 Every Daily is generated once and then stored as data, so later changes to
 the generator, titles or wish lines can never change a puzzle people played.
 
-  python tools/dailies.py extend --to 500                # all three levels up to #500
+  python tools/dailies.py extend --to 500                # all four levels up to #500
   python tools/dailies.py extend --to 500 --level easy   # one level
   python tools/dailies.py check                          # fail if a committed day changed
 
 Levels: hard -> dailies.js (the original Daily), medium -> dailies-medium.js,
-easy -> dailies-easy.js.
+easy -> dailies-easy.js, extreme -> dailies-extreme.js.
 
 The files are append-only: `extend` only adds day numbers that are not in them
 yet, and `check` compares every day against the last commit (git HEAD).
@@ -20,7 +20,8 @@ import argparse, html, json, os, re, shutil, socket, subprocess, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEVELS = {"hard": ("dailies.js", "BOOKLE_DAILIES", ""),
           "medium": ("dailies-medium.js", "BOOKLE_DAILIES_MEDIUM", " (Medium)"),
-          "easy": ("dailies-easy.js", "BOOKLE_DAILIES_EASY", " (Easy)")}
+          "easy": ("dailies-easy.js", "BOOKLE_DAILIES_EASY", " (Easy)"),
+          "extreme": ("dailies-extreme.js", "BOOKLE_DAILIES_EXTREME", " (EXTREME)")}
 LINE = re.compile(r'^"(\d+)":(\{.*\}),?$')
 
 
